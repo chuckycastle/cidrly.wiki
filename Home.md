@@ -1,0 +1,39 @@
+# cidrly Developer Wiki
+
+Welcome to the cidrly developer documentation! This wiki provides technical information for contributors and developers.
+
+## About cidrly
+
+cidrly is a network architecture and design planning CLI tool with automatic subnet calculations, VLAN management, and an interactive terminal dashboard.
+
+## Documentation
+
+### For Contributors
+
+- **[Architecture](Architecture)** - Technical design, component layers, and architectural patterns
+- **[Contributing](Contributing)** - Development workflow, code standards, testing guidelines, and PR process
+- **[Beta Testing](Beta-Testing)** - Testing guidelines, feedback process, and known limitations
+
+### For Users
+
+User documentation is available in the [main README](https://github.com/chuckycastle/cidrly#readme).
+
+## Quick Links
+
+- [GitHub Repository](https://github.com/chuckycastle/cidrly)
+- [Issues & Bug Reports](https://github.com/chuckycastle/cidrly/issues)
+- [Releases & Changelog](https://github.com/chuckycastle/cidrly/releases)
+- [NPM Package](https://www.npmjs.com/package/cidrly)
+
+## Getting Started
+
+To contribute to cidrly:
+
+1. Fork the repository
+2. Read the [Contributing Guide](Contributing)
+3. Check the [Architecture](Architecture) documentation
+4. Submit a pull request
+
+## Support
+
+For questions or issues, please open an issue on GitHub.
