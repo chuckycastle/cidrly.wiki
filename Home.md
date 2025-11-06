@@ -18,7 +18,15 @@ cidrly is a network architecture and design planning CLI tool with automatic sub
 
 - **[User Guide](User-Guide)** - Getting started, basic concepts, common workflows, and best practices
 - **[Keyboard Shortcuts](Keyboard-Shortcuts)** - Complete reference for all keyboard shortcuts
-- **[Examples and Tutorials](Examples)** - Practical examples and step-by-step tutorials
+- **[Examples and Tutorials](Examples)** - Practical examples and integration guides
+
+### Tutorials
+
+- **[Tutorial: Getting Started](Tutorial:-Getting-Started)** - Create your first network plan
+- **[Tutorial: Campus Network Design](Tutorial:-Campus-Network-Design)** - Multi-building campus network
+- **[Tutorial: Data Center Planning](Tutorial:-Data-Center-Planning)** - Data center with tier isolation
+- **[Tutorial: Multi-VLAN Configuration](Tutorial:-Multi-VLAN-Configuration)** - Enterprise VLAN organization
+- **[Tutorial: Advanced Features](Tutorial:-Advanced-Features)** - Power user features and optimization
 
 Quick reference also available in the [main README](https://github.com/chuckycastle/cidrly#readme).
 
