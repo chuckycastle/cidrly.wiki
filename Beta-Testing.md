@@ -133,9 +133,9 @@ cidrly
    - Background color detection not supported
 
 2. **File System**
-   - Plans saved to `~/saved-plans/` by default
+   - Plans saved to `~/cidrly/saved-plans/` by default
    - No automatic backup or versioning
-   - JSON format only (no CSV/PDF export yet)
+   - Export formats: YAML, CSV, PDF (v0.3.0+)
 
 3. **Network Planning**
    - IPv4 only (IPv6 not supported)
@@ -144,7 +144,7 @@ cidrly
    - No device name assignment
 
 4. **Installation**
-   - Requires Node.js 20+ for npm installation
+   - Requires Node.js 24+ for npm installation
    - Homebrew formula builds from source
    - No Windows native installer (WSL recommended)
 

@@ -375,14 +375,14 @@ Open in Excel/Google Sheets for:
 
 ### Python Scripting
 
-Export to JSON for automation:
+Export to YAML for automation:
 
 ```python
-import json
+import yaml
 
-# Load cidrly export
-with open('office-network.json', 'r') as f:
-    plan = json.load(f)
+# Load cidrly YAML export
+with open('office-network.yaml', 'r') as f:
+    plan = yaml.safe_load(f)
 
 # Generate firewall rules
 for subnet in plan['subnets']:
