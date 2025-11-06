@@ -16,7 +16,11 @@ cidrly is a network architecture and design planning CLI tool with automatic sub
 
 ### For Users
 
-User documentation is available in the [main README](https://github.com/chuckycastle/cidrly#readme).
+- **[User Guide](User-Guide)** - Getting started, basic concepts, common workflows, and best practices
+- **[Keyboard Shortcuts](Keyboard-Shortcuts)** - Complete reference for all keyboard shortcuts
+- **[Examples and Tutorials](Examples)** - Practical examples and step-by-step tutorials
+
+Quick reference also available in the [main README](https://github.com/chuckycastle/cidrly#readme).
 
 ## Quick Links
 
