@@ -6,13 +6,14 @@ cidrly is built with a clean, layered architecture that separates concerns and m
 
 ## Technology Stack
 
-- **Runtime**: Node.js 20+
+- **Runtime**: Node.js 24+ (LTS)
 - **Language**: TypeScript (strict mode)
 - **UI Framework**: Ink v6 (React for CLI)
-- **State Management**: Zustand with Immer
-- **Validation**: Zod schemas
-- **Testing**: Jest/Vitest
-- **Build**: TypeScript compiler
+- **State Management**: Zustand v5 with Immer
+- **Validation**: Zod v4 schemas
+- **Testing**: Jest v30 with ink-testing-library
+- **Build**: TypeScript v5.9 compiler
+- **Package Manager**: npm 10+
 
 ## Architecture Layers
 
@@ -22,7 +23,9 @@ Business logic and domain models - pure TypeScript with no framework dependencie
 
 #### Components:
 
-- **`calculators/`** - Subnet calculation algorithms, VLSM optimization
+- **`calculators/`** - Subnet calculation algorithms, VLSM optimization, overlap detection
+  - `subnet-calculator.ts` - VLSM allocation and subnet sizing
+  - `overlap-detector.ts` - IP range overlap validation (v0.3.2+)
 - **`models/`** - Network plan domain models (Subnet, NetworkPlan)
 - **`validators/`** - Input validation functions (subnet names, VLAN IDs, IP addresses)
 
@@ -52,12 +55,22 @@ Business operations that coordinate between layers.
 #### Components:
 
 - **`file.service.ts`** - File operations with security validation
-- **`network-plan.service.ts`** - Network plan operations
+- **`network-plan.service.ts`** - Network plan operations, overlap validation
+- **`export.service.ts`** - Multi-format export with Strategy pattern (v0.3.0+)
+- **`preferences.service.ts`** - User preferences management
+
+**Export Service Architecture** (v0.3.0+):
+- Strategy pattern with pluggable formatters
+- Formatters: CSV, YAML, PDF
+- Each formatter implements consistent interface
+- Column preferences applied during export
+- PDF generation with PDFKit library
 
 **Responsibilities:**
 - Coordinate between core and infrastructure
 - Error handling and transformation
 - Business transaction management
+- Multi-format data serialization
 
 ### 4. Repository Layer (`src/repositories/`)
 
@@ -238,21 +251,36 @@ Multi-layer validation:
 
 ## Testing Strategy
 
+**Current Status** (v0.3.3):
+- 459 tests total
+- 78% coverage
+- All tests passing
+
 ### Unit Tests
 
 - **Core layer**: 100% coverage target
+  - Overlap detector: 23 tests for all overlap scenarios
+  - Subnet calculator: Full VLSM algorithm coverage
+  - Validators: All edge cases and reserved IP ranges
 - **Services**: Mock dependencies
+  - Network plan service with overlap integration
+  - File operations with security validation
 - **Validators**: Test all edge cases
+  - Reserved IP ranges (RFC 5735, RFC 6890)
+  - Multicast and broadcast validation
+  - Private IP address detection
 
 ### Integration Tests
 
 - **File operations**: Test with temp directories
 - **State management**: Test action sequences
 - **Commands**: Test with mock I/O
+- **Workflows**: Complete user journeys (add → calculate → save → load)
 
 ### UI Tests
 
-- **Snapshot tests**: Component rendering
+- **Component tests**: ink-testing-library for React components
+  - InputDialog, ConfirmDialog rendering and interactions
 - **Interaction tests**: Keyboard shortcuts
 
 ## Performance Considerations

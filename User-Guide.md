@@ -6,6 +6,7 @@ Complete guide to using cidrly v0.3.x for network planning and subnet management
 
 - [Getting Started](#getting-started)
 - [Basic Concepts](#basic-concepts)
+  - [Subnet Overlap Detection](#subnet-overlap-detection)
 - [Common Workflows](#common-workflows)
 - [Advanced Features](#advanced-features)
 - [Troubleshooting](#troubleshooting)
@@ -74,6 +75,35 @@ Press `c` to calculate optimal subnet allocation using VLSM (Variable Length Sub
 - Allocates contiguous IP ranges
 - Prevents subnet overlap
 - Aligns subnets on CIDR boundaries
+
+### Subnet Overlap Detection
+
+**New in v0.3.2**: cidrly automatically detects and prevents subnet overlaps during calculation.
+
+**How it works**:
+- Validates each subnet doesn't overlap with existing subnets
+- Checks for complete overlaps (one subnet entirely contains another)
+- Checks for partial overlaps (subnets share some IP addresses)
+- Displays conflict warnings with specific subnet names
+
+**Overlap checking workflow**:
+1. Add or edit subnets
+2. Press `c` to calculate
+3. If overlaps detected, calculation aborts with error message
+4. Review conflicting subnets and resolve by adjusting base network or device counts
+5. Recalculate after resolving conflicts
+
+**Interpreting overlap warnings**:
+- "Complete overlap": One subnet's range fully contains another
+- "Partial overlap": Subnets share some but not all IP addresses
+- Warning shows both subnet names involved in conflict
+
+**Common causes**:
+- Base network too small for requested subnets
+- Manual IP address changes creating conflicts
+- Importing configurations with existing overlaps
+
+VLSM allocation inherently prevents overlaps during automatic calculation. Overlap detection provides validation and catches configuration errors.
 
 ### Growth Percentage
 
@@ -189,7 +219,7 @@ Always calculate after adding/editing subnets.
 - Planned (planned devices with growth)
 - Network (network address)
 - CIDR (subnet prefix)
-- Usable (usable host addresses)
+- Capacity (usable host addresses)
 - Description
 
 ### Column Visibility Configuration
