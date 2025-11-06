@@ -1,76 +1,110 @@
 # Keyboard Shortcuts Reference
 
-Complete reference for all keyboard shortcuts in cidrly dashboard.
+Complete reference for all keyboard shortcuts in cidrly v0.3.x dashboard.
 
 ## Quick Reference Card
 
-| Key | Action | Category |
-|-----|--------|----------|
-| `a` | Add subnet | Actions |
-| `e` | Edit subnet | Actions |
-| `x` | Remove subnet | Actions |
-| `Space` | Sort subnets | Actions |
-| `s` | Save plan | File Operations |
-| `l` | Load plan | File Operations |
-| `n` | New plan | File Operations |
-| `p` | Export plan | File Operations |
-| `Shift+P` | Preferences | Settings |
-| `?` | Show help | Help |
-| `q` | Quit application | Navigation |
-| `Esc` | Close dialog/cancel | Navigation |
-| `Tab` | Navigate fields | Navigation |
-| `Enter` | Confirm action | Navigation |
+### Row Mode (Default)
+
+| Key | Action | Notes |
+|-----|--------|-------|
+| `↑` / `k` | Move selection up | Vim key hidden |
+| `↓` / `j` | Move selection down | Vim key hidden |
+| `Enter` | Show subnet details | Same as `i` |
+| `i` | Show subnet details | Info dialog |
+| `Tab` / `t` | Enter header mode | Toggle mode, `t` hidden |
+| `a` | Add new subnet | 4-step dialog with description |
+| `e` | Edit selected subnet | Select from list |
+| `d` | Delete selected subnet | Select from list |
+| `c` | Calculate network plan | VLSM allocation |
+| `s` | Save plan to file | Auto-save also enabled |
+| `x` | Export plan | YAML/CSV/PDF formats |
+| `l` | Load plan from file | File picker |
+| `n` | Create new plan | Replaces current plan |
+| `b` | Change base IP | Recalculates plan |
+| `p` | Open preferences | Growth/Columns config |
+| `q` | Quit application | Confirmation if unsaved |
+
+### Header Mode
+
+| Key | Action | Notes |
+|-----|--------|-------|
+| `←` / `h` | Move column left | Vim key hidden |
+| `→` / `l` | Move column right | Vim key hidden |
+| `Enter` | Sort by column | Toggle asc/desc |
+| `Space` | Sort by column | Same as Enter |
+| `Tab` / `t` / `Esc` / `q` | Exit header mode | Multiple options |
+
+### Context-Aware Keys
+
+| Key | Row Mode | Header Mode | Dialog Mode |
+|-----|----------|-------------|-------------|
+| `q` | Quit app | Exit header mode | Close dialog |
+| `l` | Load plan | Move right | N/A |
+| `Tab` | Enter header mode | Exit header mode | N/A |
+| `Enter` | Subnet details | Sort column | Submit/Confirm |
+
+---
+
+## Navigation
+
+### Row Mode Navigation
+
+Navigate between subnets in the table.
+
+**Arrow Keys**: `↑` / `↓`
+
+**Vim Keys (Hidden)**: `k` / `j`
+
+**Special**: At top of table, pressing `k` enters header mode.
+
+---
+
+### Header Mode Navigation
+
+Navigate between columns in the header.
+
+**Arrow Keys**: `←` / `→`
+
+**Vim Keys (Hidden)**: `h` / `l`
+
+**Enter**: Press `Tab` or `t` from row mode
+
+**Exit**: Press `Tab`, `t`, `Esc`, or `q`
+
+---
 
 ## Actions
 
 ### Add Subnet (`a`)
 
-Add new subnet to network plan.
+4-step dialog: VLAN ID → Name → Devices → Description (optional)
 
-**Process**:
-1. Press `a`
-2. Enter VLAN ID (1-4094)
-3. Enter VLAN name
-4. Enter device count
-5. Press Enter to confirm
-
-**Validation**: VLAN ID must be unique, device count must fit in available space
+Press `c` after adding to calculate IP allocation.
 
 ---
 
 ### Edit Subnet (`e`)
 
-Modify existing subnet properties.
-
-**Process**:
-1. Press `e`
-2. Enter VLAN ID to edit
-3. Modify fields (blank = keep current)
-4. Press Enter to confirm
+Select from list, modify fields (blank = keep current), press `c` to recalculate.
 
 ---
 
-### Remove Subnet (`x`)
+### Delete Subnet (`d`)
 
-Delete subnet from network plan.
-
-**Process**:
-1. Press `x`
-2. Enter VLAN ID to remove
-3. Confirm deletion
-
-**Warning**: Cannot be undone unless plan is reloaded from file
+Select from list, confirm deletion. Plan auto-saves.
 
 ---
 
-### Sort Subnets (`Space`)
+### Calculate Network Plan (`c`)
 
-Cycle through sort modes:
-1. By VLAN ID (ascending)
-2. By VLAN Name (alphabetical)
-3. By IP Range (network order)
+VLSM allocation with Largest First sorting. Always calculate after add/edit operations.
 
-Current mode displays in dashboard header.
+---
+
+### Show Subnet Details (`i` or `Enter`)
+
+View VLAN ID, devices, network, CIDR, description. Press `Esc` or `q` to close.
 
 ---
 
@@ -78,132 +112,72 @@ Current mode displays in dashboard header.
 
 ### Save Plan (`s`)
 
-Save current plan to `~/cidrly/saved-plans/<name>.json`
-
-**Auto-save**: Plans automatically save after add/edit/remove operations
+Manual save to `~/cidrly/saved-plans/<name>.json`. Auto-save enabled after most operations.
 
 ---
 
 ### Load Plan (`l`)
 
-Load existing plan from `~/cidrly/saved-plans/<name>.json`
-
-**Process**:
-1. Press `l`
-2. Enter plan name (without `.json`)
-3. Plan loads and displays
+File picker displays plans. Navigate with `↑`/`↓`, Enter to load.
 
 ---
 
-### New Plan (`n`)
+### Create New Plan (`n`)
 
-Create new network plan.
-
-**Process**:
-1. Press `n`
-2. Enter base IP address
-3. Enter prefix length (0-32)
-4. Enter plan name
-5. Optionally add description
-
-**Warning**: Unsaved changes in current plan will be lost
+Enter base IP, prefix, and name. Current plan replaced.
 
 ---
 
-### Export Plan (`p`)
+### Change Base IP (`b`)
 
-Export plan to various formats:
-- **YAML**: Infrastructure as Code integration
-- **CSV**: Spreadsheet compatibility
-- **JSON**: Machine-readable backup
-- **PDF**: Documentation and reports
+Modify base network without recreating plan. Recalculates automatically.
 
-Files export to `~/cidrly/exports/`
+---
+
+### Export Plan (`x`)
+
+Select format (YAML/CSV/PDF). Exports to `~/cidrly/exports/`.
 
 ---
 
 ## Settings
 
-### Preferences (`Shift+P`)
+### Open Preferences (`p`)
 
-Configure application settings:
-- Theme (dark/light/auto)
-- Auto-save interval
-- Export directory path
-- Validation strictness
+**Adjust Growth**: 0-200% capacity planning multiplier
 
-Preferences save to `~/cidrly/preferences.json`
+**Configure Columns**: Show/hide/reorder columns (Space to toggle, `←`/`→` to reorder)
 
 ---
 
-## Help
+## Sorting
 
-### Show Help (`?`)
+### Sort by Column (Header Mode)
 
-Display keyboard shortcuts overlay. Press `Esc` or `?` to close.
+1. Press `Tab` to enter header mode
+2. Navigate with `←`/`→` (or `h`/`l`)
+3. Press `Enter` or `Space` to sort
+4. Press again to toggle ascending/descending
 
-For detailed help, see [User Guide](User-Guide)
-
----
-
-## Navigation
-
-### Close Dialog (`Esc`)
-
-Cancel current action and close dialog. Returns to dashboard.
+**Sortable**: Name, VLAN, Expected, Planned, Network, CIDR, Usable, Description
 
 ---
 
-### Navigate Fields (`Tab`)
+## Hidden Shortcuts
 
-Move between input fields in dialogs.
-- `Tab`: Move forward
-- `Shift+Tab`: Move backward
+**Vim keys**: `k`/`j` (up/down), `h`/`l` (left/right in header mode), `t` (toggle mode)
 
----
-
-### Confirm Action (`Enter`)
-
-Submit form or confirm action. Shows validation errors if input is invalid.
-
----
-
-### Quit Application (`q`)
-
-Exit cidrly. Confirmation dialog appears if unsaved changes exist.
+Not shown in footer but work identically to arrow keys.
 
 ---
 
 ## Terminal Compatibility
 
-### Fully Supported
-- iTerm2 (macOS)
-- Terminal.app (macOS)
-- Hyper (cross-platform)
-- Windows Terminal (Windows 10+)
-- GNOME Terminal (Linux)
-- Konsole (Linux)
+✅ **Supported**: iTerm2, Terminal.app, Hyper, Windows Terminal, GNOME Terminal, Konsole
 
-### Limited Support
-- PuTTY (some key combinations may not work)
-- Cmder (modifier keys may conflict)
-- Git Bash (limited Ink support)
+⚠️ **Limited**: PuTTY, Cmder, Git Bash
 
-### Not Supported
-- Basic Windows Command Prompt (use Windows Terminal)
-
----
-
-## Accessibility
-
-### Screen Readers
-
-Compatible with:
-- VoiceOver (macOS)
-- NVDA (Windows)
-- Orca (Linux)
-
-**Best practices**: Use keyboard navigation exclusively, listen for confirmation messages
+❌ **Not Supported**: Windows Command Prompt
 
 ---
 

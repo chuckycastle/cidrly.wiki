@@ -1,6 +1,6 @@
 # User Guide
 
-Complete guide to using cidrly for network planning and subnet management.
+Complete guide to using cidrly v0.3.x for network planning and subnet management.
 
 ## Table of Contents
 
@@ -14,6 +14,13 @@ Complete guide to using cidrly for network planning and subnet management.
 
 ### Installation
 
+**Homebrew (macOS/Linux):**
+```bash
+brew tap chuckycastle/cidrly
+brew install cidrly
+```
+
+**NPM (All Platforms):**
 ```bash
 npm install -g cidrly
 ```
@@ -24,10 +31,9 @@ npm install -g cidrly
 cidrly
 ```
 
-On first launch, cidrly presents a welcome screen with quick start options:
+On first launch, cidrly presents a welcome screen with options to:
 - Create new network plan
-- Load existing plan
-- View keyboard shortcuts
+- Load existing plan from `~/cidrly/saved-plans/`
 
 ### Creating Your First Network Plan
 
@@ -47,34 +53,68 @@ You now have an empty network plan ready for subnet allocation.
 A **network plan** contains:
 - Base IP address and prefix (e.g., `10.0.0.0/16`)
 - Collection of subnets with VLANs
-- Metadata (name, description, tags)
+- Growth percentage for capacity planning (default: 100%)
+- Column visibility and order preferences
 
 ### Subnets
 
 Each **subnet** includes:
 - VLAN ID (1-4094)
 - VLAN name (e.g., "Management", "Guest WiFi")
-- Device count (determines subnet size)
-- Calculated IP range
-- Available host addresses
+- Device count (expected number of devices)
+- Optional description (max 200 characters)
+- Calculated network address, CIDR, and usable hosts
 
 ### Automatic Subnet Calculation
 
-cidrly automatically calculates optimal subnet sizes using VLSM (Variable Length Subnet Masking):
+Press `c` to calculate optimal subnet allocation using VLSM (Variable Length Subnet Masking):
+- Sorts subnets by size (Largest First allocation)
 - Determines minimum prefix length for device count
-- Adds 2 addresses for network and broadcast
+- Accounts for network and broadcast addresses
 - Allocates contiguous IP ranges
 - Prevents subnet overlap
+- Aligns subnets on CIDR boundaries
 
-### VLANs
+### Growth Percentage
 
-VLANs organize subnets by function:
-- Valid range: 1-4094
-- Unique IDs within a plan
-- Human-readable names
-- Sortable by ID, name, or IP range
+**Growth percentage** (default: 100%) doubles your expected device count for capacity planning:
+- Expected devices: User-specified count
+- Planned devices: Expected × (1 + Growth%)
+- Example: 50 expected devices at 100% growth = 100 planned devices
+
+Adjust growth via Preferences (`p` key).
+
+### Dual Efficiency Metrics
+
+cidrly shows two efficiency metrics:
+
+**Supernet Efficiency** - How well the smallest supernet containing all subnets fits the base network:
+```
+Supernet Efficiency = (Supernet Size / Base Network Size) × 100%
+```
+
+**Range Efficiency** - How efficiently allocated subnets use the IP space from first to last subnet:
+```
+Range Efficiency = (Total Allocated / IP Range Span) × 100%
+```
+
+Both metrics help identify wasted IP space and optimization opportunities.
 
 ## Common Workflows
+
+### Navigation Modes
+
+cidrly has two navigation modes:
+
+**Row Mode** (default):
+- Navigate subnets with `↑`/`↓` or `k`/`j` (vim)
+- Select subnet to view, edit, or delete
+- Press `Tab` or `t` to enter header mode
+
+**Header Mode**:
+- Navigate columns with `←`/`→` or `h`/`l` (vim)
+- Press `Enter` or `Space` to sort by selected column
+- Press `Tab`, `t`, `Esc`, or `q` to exit header mode
 
 ### Adding Subnets
 
@@ -83,167 +123,223 @@ VLANs organize subnets by function:
 1. Press `a` from the dashboard
 2. Enter VLAN ID (1-4094)
 3. Enter VLAN name (alphanumeric with spaces/hyphens)
-4. Enter device count (positive integer)
-5. Confirm to add subnet
+4. Enter expected device count (positive integer)
+5. Enter optional description (max 200 characters, or leave blank)
+6. Confirm to add subnet
 
 **Example:**
 ```
 VLAN ID: 10
 VLAN Name: Management
-Device Count: 50
+Expected Devices: 50
+Description: Network infrastructure and admin access
 ```
 
-Result: Subnet allocated with /26 prefix (62 hosts)
+After adding, press `c` to calculate subnet allocation.
 
 ### Editing Subnets
 
 **Keyboard shortcut**: `e`
 
 1. Press `e` from the dashboard
-2. Enter VLAN ID to edit
+2. Select subnet from list (arrow keys + Enter)
 3. Modify fields (leave blank to keep current value):
    - New VLAN ID
    - New VLAN name
-   - New device count
+   - New expected device count
+   - New description
 4. Confirm changes
+5. Press `c` to recalculate
 
 ### Removing Subnets
 
-**Keyboard shortcut**: `x`
+**Keyboard shortcut**: `d`
 
-1. Press `x` from the dashboard
-2. Enter VLAN ID to remove
+1. Press `d` from the dashboard
+2. Select subnet from list
 3. Confirm deletion
 
-**Warning**: This action cannot be undone unless you reload from saved file.
+**Note**: Plan auto-saves, but you can reload from file if needed.
 
-### Sorting Subnets
+### Calculating Network Plan
 
-**Keyboard shortcut**: `Space`
+**Keyboard shortcut**: `c`
 
-Press `Space` to cycle through sort modes:
-1. **By VLAN ID** (ascending)
-2. **By VLAN Name** (alphabetical)
-3. **By IP Range** (network order)
+Press `c` to trigger VLSM calculation:
+- Allocates IP ranges to all subnets
+- Shows supernet and range efficiency
+- Updates subnet table with network addresses and CIDR
 
-Current sort mode shows in the header.
+Always calculate after adding/editing subnets.
+
+### Sorting Columns
+
+**Keyboard shortcuts**: `Tab` → `←`/`→` → `Enter`/`Space`
+
+1. Press `Tab` to enter header mode
+2. Use `←`/`→` (or `h`/`l`) to select column
+3. Press `Enter` or `Space` to sort
+4. Press again to toggle ascending/descending
+5. Press `Tab`, `Esc`, or `q` to exit header mode
+
+**Sortable columns**:
+- Name (VLAN name)
+- VLAN (VLAN ID)
+- Expected (expected devices)
+- Planned (planned devices with growth)
+- Network (network address)
+- CIDR (subnet prefix)
+- Usable (usable host addresses)
+- Description
+
+### Column Visibility Configuration
+
+**Keyboard shortcut**: `p` → Select "Configure Columns"
+
+1. Press `p` to open preferences
+2. Select "Configure Columns"
+3. Navigate columns with `↑`/`↓`
+4. Press `Space` to toggle visibility (Name is locked)
+5. Use `←`/`→` to reorder columns
+6. Press `Enter` to save
+
+Hidden columns are not displayed but can be shown later.
 
 ### Saving Plans
 
 **Keyboard shortcut**: `s`
 
-1. Press `s` from the dashboard
-2. Plans save to `~/cidrly/saved-plans/`
-3. Filename: `<plan-name>.json`
+Press `s` to save current plan to `~/cidrly/saved-plans/<name>.json`
 
-**Auto-save**: Plans auto-save on:
-- Adding subnets
-- Editing subnets
-- Removing subnets
+**Auto-save**: Plans automatically save after:
+- Adding subnet
+- Editing subnet
+- Deleting subnet
+- Calculating network plan
+- Changing preferences
 
 ### Loading Plans
 
 **Keyboard shortcut**: `l`
 
 1. Press `l` from the dashboard
-2. Enter plan name (without `.json` extension)
-3. Plan loads from `~/cidrly/saved-plans/<name>.json`
+2. Select plan from file picker
+3. Plan loads with all subnets and preferences
 
 ### Exporting Plans
 
-**Keyboard shortcut**: `p`
+**Keyboard shortcut**: `x`
 
 Export network plan to various formats:
 
-1. Press `p` from the dashboard
+1. Press `x` from the dashboard
 2. Select export format:
-   - **YAML** - Human-readable structured data
-   - **CSV** - Spreadsheet-compatible table
-   - **JSON** - Machine-readable with full metadata
-   - **PDF** - Formatted documentation (requires PDF renderer)
+   - **YAML** - Infrastructure as Code workflows
+   - **CSV** - Spreadsheet compatibility with metadata headers
+   - **PDF** - Documentation and reports
 
 3. Files export to `~/cidrly/exports/`
 
+**Export content**:
+- Network plan metadata (name, base IP, prefix, growth percentage)
+- All subnet details (VLAN, name, devices, description, network, CIDR)
+- Supernet and range efficiency metrics
+
 **Use cases:**
-- **YAML**: Documentation, Ansible/Terraform integration
+- **YAML**: Ansible/Terraform integration
 - **CSV**: Import to Excel, network management tools
-- **JSON**: API integrations, backup/restore
-- **PDF**: Stakeholder reports, architecture documentation
+- **PDF**: Stakeholder presentations, architecture documentation
+
+### Viewing Subnet Details
+
+**Keyboard shortcut**: `i` or `Enter` (in row mode)
+
+1. Select subnet with `↑`/`↓`
+2. Press `i` or `Enter`
+3. View detailed information:
+   - VLAN ID and name
+   - Expected and planned devices
+   - Network address and CIDR
+   - Usable hosts and broadcast address
+   - Description (if set)
+
+Press `Esc` or `q` to close.
 
 ## Advanced Features
 
-### Keyboard Shortcuts
+### Growth Percentage Adjustment
 
-See [Keyboard Shortcuts Reference](Keyboard-Shortcuts) for complete list.
+**Keyboard shortcut**: `p` → Select "Adjust Growth"
 
-**Essential shortcuts:**
-- `a` - Add subnet
-- `e` - Edit subnet
-- `x` - Remove subnet
-- `Space` - Sort subnets
-- `s` - Save plan
-- `l` - Load plan
-- `p` - Export plan
-- `?` - Show help
-- `q` - Quit
+Configure capacity planning multiplier:
+1. Press `p` to open preferences
+2. Select "Adjust Growth"
+3. Enter growth percentage (0-200%)
+4. Plan automatically recalculates
 
-### Preferences
+**Examples:**
+- 0% growth: No capacity planning (planned = expected)
+- 50% growth: 1.5x capacity (50 expected → 75 planned)
+- 100% growth: 2x capacity (50 expected → 100 planned)
+- 200% growth: 3x capacity (50 expected → 150 planned)
 
-**Keyboard shortcut**: `Shift+P`
+Growth percentage persists per-plan.
 
-Configure cidrly behavior:
-- Default theme (dark/light)
-- Auto-save interval
-- Export directory location
-- Validation strictness
+### Vim Navigation
 
-Preferences save to `~/cidrly/preferences.json`
+Hidden vim-style navigation is available:
+- `k` - Move up (↑)
+- `j` - Move down (↓)
+- `h` - Move left (← in header mode)
+- `l` - Move right (→ in header mode, or Load in row mode)
+- `t` - Toggle header mode (Tab)
 
-### Custom Themes
+These shortcuts work identically to arrow keys but are not shown in the footer.
 
-cidrly supports custom color themes:
-- Default theme: Professional blue/green palette
-- Dark mode: High contrast for low-light environments
-- Light mode: Optimized for bright screens
+### Context-Aware Keys
 
-Change theme via Preferences (`Shift+P`)
+Some keys have dual purposes based on mode:
 
-### Batch Operations
+**`q` key**:
+- Row mode: Quit application
+- Header mode: Exit header mode
+- Dialog mode: Close dialog
 
-Add multiple subnets efficiently:
+**`l` key**:
+- Row mode: Load plan
+- Header mode: Move right
 
-1. Press `a` to add first subnet
-2. After confirmation, dialog remains open
-3. Add next subnet immediately
-4. Press `Esc` to exit batch mode
+### Base IP Change
 
-### Subnet Utilization
+**Keyboard shortcut**: `b`
 
-Dashboard shows network utilization:
-- **Total addresses**: All IPs in base network
-- **Allocated**: IPs assigned to subnets
-- **Available**: Remaining unallocated IPs
-- **Efficiency**: Percentage of used addresses
+Change base network without recreating plan:
+1. Press `b`
+2. Enter new base IP address
+3. Enter new prefix length
+4. Plan recalculates automatically
 
-**Formula**: Efficiency = (Allocated / Total) × 100%
+Useful when migrating networks or correcting initial allocation.
 
-### IP Address Validation
+### Subnet Descriptions
 
-cidrly validates all IP inputs:
-- IPv4 format (dotted decimal notation)
-- Valid octet ranges (0-255)
-- No leading zeros (unless `0.0.0.0`)
-- CIDR prefix validation (0-32)
+Add context to subnets with descriptions (v0.3.0+):
+- Set during Add or Edit operations
+- Max 200 characters
+- Visible in subnet info dialog
+- Exported to CSV and YAML
+- Optional Description column in table
 
-### Conflict Detection
+### Column Reordering
 
-Automatic validation prevents:
-- Duplicate VLAN IDs
-- Overlapping IP ranges
-- Invalid subnet sizes
-- Out-of-range device counts
+Customize table layout:
+1. Open Configure Columns dialog (`p` → Configure Columns)
+2. Navigate to desired column
+3. Use `←`/`→` to reorder
+4. Name column cannot be reordered (locked first)
+5. Press `Enter` to save
 
-Errors show inline with clear messages.
+Column order persists across sessions.
 
 ## Troubleshooting
 
@@ -251,12 +347,12 @@ Errors show inline with clear messages.
 
 #### "Invalid IP address format"
 
-**Cause**: IP address doesn't match IPv4 format.
+**Cause**: IP address doesn't match IPv4 format or has leading zeros.
 
 **Solution**:
 - Use dotted decimal notation: `192.168.1.0`
 - Ensure octets are 0-255
-- No leading zeros (use `10.0.0.0`, not `010.0.0.0`)
+- No leading zeros: `10.0.0.0` not `010.0.0.0`
 
 #### "VLAN ID already exists"
 
@@ -265,7 +361,6 @@ Errors show inline with clear messages.
 **Solution**:
 - Use unique VLAN ID within the plan
 - Edit existing subnet instead of adding new one
-- Remove old subnet first if replacing
 
 #### "Not enough space for subnet"
 
@@ -273,7 +368,7 @@ Errors show inline with clear messages.
 
 **Solution**:
 - Use larger base network prefix (e.g., /16 instead of /24)
-- Reduce device count
+- Reduce expected device count or growth percentage
 - Remove unused subnets to free space
 
 #### "File not found" when loading plan
@@ -281,18 +376,18 @@ Errors show inline with clear messages.
 **Cause**: Plan file doesn't exist in `~/cidrly/saved-plans/`
 
 **Solution**:
-- Verify plan name spelling (case-sensitive)
-- Check file exists: `ls ~/cidrly/saved-plans/`
+- Verify file exists: `ls ~/cidrly/saved-plans/`
+- Check plan name spelling (case-sensitive)
 - Create new plan if file was deleted
 
 #### Keyboard shortcuts not working
 
-**Cause**: Terminal may not pass certain key combinations to application.
+**Cause**: Terminal may not pass certain key combinations.
 
 **Solution**:
-- Try alternative shortcuts (see [Keyboard Shortcuts Reference](Keyboard-Shortcuts))
-- Check terminal settings for key binding conflicts
 - Use modern terminal emulator (iTerm2, Hyper, Windows Terminal)
+- Check terminal settings for key binding conflicts
+- Try vim alternatives (`k`/`j` instead of `↑`/`↓`)
 
 #### Export fails with "Permission denied"
 
@@ -301,13 +396,12 @@ Errors show inline with clear messages.
 **Solution**:
 - Check directory permissions: `ls -la ~/cidrly/exports/`
 - Create directory manually: `mkdir -p ~/cidrly/exports/`
-- Change export location via Preferences
 
 ### Getting Help
 
-**In-app help**: Press `?` to show keyboard shortcuts
+**In-app help**: Press `?` to view wiki documentation links
 
-**Documentation**: Visit [cidrly Wiki](https://github.com/chuckycastle/cidrly/wiki)
+**Documentation**: [cidrly Wiki](https://github.com/chuckycastle/cidrly/wiki)
 
 **Report bugs**: [GitHub Issues](https://github.com/chuckycastle/cidrly/issues)
 
@@ -329,24 +423,23 @@ Debug logs show:
 
 ### Reset Preferences
 
-Delete preferences file to restore defaults:
+Delete preferences to restore defaults:
 
 ```bash
-rm ~/cidrly/preferences.json
+rm ~/cidrly/saved-plans/<plan-name>.json
 ```
 
-Restart cidrly to generate new preferences with defaults.
+Or edit JSON file manually to adjust specific preferences.
 
 ### Verify Installation
 
-Check cidrly version and health:
+Check cidrly version:
 
 ```bash
 cidrly --version
-cidrly --help
 ```
 
-If commands fail, reinstall:
+If command fails, reinstall:
 
 ```bash
 npm uninstall -g cidrly
@@ -359,22 +452,24 @@ npm install -g cidrly
 
 1. **Start with larger networks**: Use /16 or /8 for flexibility
 2. **Group by function**: Organize VLANs logically (Management: 10-19, Users: 100-199)
-3. **Leave room for growth**: Allocate extra capacity for future devices
-4. **Document everything**: Use descriptive VLAN names
+3. **Use growth percentage**: Plan for future expansion (default 100% is reasonable)
+4. **Document subnets**: Use description field for context
+5. **Calculate frequently**: Press `c` after any changes to see results
 
 ### Workflow Optimization
 
-1. **Use keyboard shortcuts**: Faster than mouse/trackpad navigation
-2. **Save frequently**: Press `s` after major changes (or rely on auto-save)
-3. **Sort strategically**: IP range sort shows network layout clearly
-4. **Export regularly**: Keep external backups in YAML/CSV format
+1. **Use keyboard shortcuts**: Faster than mouse navigation
+2. **Rely on auto-save**: Plans save automatically after major operations
+3. **Sort strategically**: Use header mode to analyze data by different columns
+4. **Export regularly**: Keep external backups in YAML format
+5. **Configure columns**: Hide unused columns to reduce clutter
 
 ### Collaboration
 
-1. **Export to YAML**: Share with team for review
+1. **Export to YAML**: Share with team for review and IaC integration
 2. **Version control**: Store exported YAML in Git repository
-3. **Standardize naming**: Agree on VLAN naming conventions
-4. **Document changes**: Add notes in plan metadata
+3. **Standardize naming**: Agree on VLAN ID ranges and naming conventions
+4. **Document changes**: Use description field to explain subnet purpose
 
 ---
 

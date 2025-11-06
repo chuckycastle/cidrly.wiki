@@ -1,19 +1,18 @@
 # Examples and Tutorials
 
-Practical examples and step-by-step tutorials for common network planning scenarios.
+Practical examples using cidrly v0.3.x for network planning.
 
 ## Table of Contents
 
 - [Basic Examples](#basic-examples)
 - [Advanced Scenarios](#advanced-scenarios)
-- [Real-World Use Cases](#real-world-use-cases)
-- [Integration Examples](#integration-examples)
+- [Export Integration](#export-integration)
 
 ## Basic Examples
 
 ### Example 1: Small Office Network
 
-**Scenario**: Plan network for small office with 3 departments.
+**Scenario**: 3-department office network.
 
 **Requirements**:
 - Management: 10 devices
@@ -21,101 +20,113 @@ Practical examples and step-by-step tutorials for common network planning scenar
 - Guest WiFi: 30 devices
 - Base network: 192.168.1.0/24
 
-**Implementation**:
+**Steps**:
 
-1. Create new plan:
+1. **Create new plan** (`n`):
    ```
    Base IP: 192.168.1.0
    Prefix: 24
-   Plan Name: Small Office Network
+   Plan Name: Small Office
    ```
 
-2. Add Management subnet:
+2. **Add subnets** (`a`):
    ```
-   VLAN ID: 10
-   VLAN Name: Management
-   Device Count: 10
-   Result: 192.168.1.0/28 (14 hosts)
-   ```
-
-3. Add Employees subnet:
-   ```
-   VLAN ID: 100
-   VLAN Name: Employees
-   Device Count: 50
-   Result: 192.168.1.16/26 (62 hosts)
+   VLAN 10: Management, 10 devices, "Network infrastructure"
+   VLAN 100: Employees, 50 devices, "Employee workstations"
+   VLAN 200: Guest WiFi, 30 devices, "Guest network access"
    ```
 
-4. Add Guest WiFi subnet:
+3. **Calculate** (`c`): VLSM allocates IP ranges
+
+4. **Review results** (`Tab` → sort by Network):
    ```
-   VLAN ID: 200
-   VLAN Name: Guest WiFi
-   Device Count: 30
-   Result: 192.168.1.80/27 (30 hosts)
+   VLAN 10:  192.168.1.0/28   (14 hosts) - Management
+   VLAN 100: 192.168.1.16/26  (62 hosts) - Employees  
+   VLAN 200: 192.168.1.80/27  (30 hosts) - Guest WiFi
    ```
 
-5. Save and export:
-   - Press `s` to save
-   - Press `p` to export to YAML/CSV
+5. **Export** (`x` → YAML) for documentation
 
-**Result**:
-```
-Network: 192.168.1.0/24 (254 hosts total)
-Allocated: 106 hosts
-Available: 148 hosts
-Efficiency: 42%
-```
+**Efficiency**:
+- Supernet: 192.168.1.0/26 (25% of base /24)
+- Range: 106 allocated / 113 span = 94% efficient
 
 ---
 
-### Example 2: Multi-Floor Office Building
+### Example 2: Multi-Floor Building
 
-**Scenario**: 4-floor building with isolated networks per floor.
+**Scenario**: 4-floor building with isolated networks.
 
 **Requirements**:
-- Floor 1: 100 devices (lobby)
-- Floor 2: 150 devices (operations)
-- Floor 3: 120 devices (administration)
-- Floor 4: 80 devices (management)
+- Floor 1-4: 100, 150, 120, 80 devices respectively
 - Base network: 10.10.0.0/16
+- 100% growth (default)
 
-**Implementation**:
+**Steps**:
 
-1. Create plan with base 10.10.0.0/16
+1. Create plan with 10.10.0.0/16
 
-2. Add subnets:
+2. Add subnets with descriptions:
    ```
-   VLAN 10: Floor 1 - Lobby (100 devices) -> 10.10.0.0/25 (126 hosts)
-   VLAN 20: Floor 2 - Operations (150 devices) -> 10.10.0.128/24 (254 hosts)
-   VLAN 30: Floor 3 - Administration (120 devices) -> 10.10.1.128/25 (126 hosts)
-   VLAN 40: Floor 4 - Management (80 devices) -> 10.10.2.0/25 (126 hosts)
+   VLAN 10: Floor 1 Lobby, 100 devices, "Reception and public areas"
+   VLAN 20: Floor 2 Operations, 150 devices, "Operations department"
+   VLAN 30: Floor 3 Admin, 120 devices, "Administration offices"
+   VLAN 40: Floor 4 Management, 80 devices, "Executive management"
    ```
 
-3. Sort by IP range to visualize network layout
+3. Calculate (`c`) - Planned devices doubled (200, 300, 240, 160)
+
+4. Results:
+   ```
+   VLAN 20: 10.10.0.0/23   (510 hosts) - Floor 2 Operations
+   VLAN 30: 10.10.2.0/24   (254 hosts) - Floor 3 Admin
+   VLAN 10: 10.10.3.0/24   (254 hosts) - Floor 1 Lobby
+   VLAN 40: 10.10.4.0/25   (126 hosts) - Floor 4 Management
+   ```
+
+5. Export to CSV for capacity tracking
+
+**Note**: Largest First allocation means Floor 2 (300 planned) gets first subnet.
 
 ---
 
 ### Example 3: Home Lab with Services
 
-**Scenario**: Home lab with management, servers, IoT, and guest network.
+**Scenario**: Home lab with management, servers, IoT, and guest.
 
 **Requirements**:
 - Management: 5 devices
 - Servers: 20 devices
-- IoT Devices: 50 devices
-- Guest Network: 10 devices
-- Base network: 192.168.0.0/16
+- IoT: 50 devices
+- Guest: 10 devices
+- Base: 192.168.0.0/16
+- 50% growth (lower overhead)
 
-**Implementation**:
+**Steps**:
 
-```
-VLAN 1: Management (5 devices) -> 192.168.0.0/29 (6 hosts)
-VLAN 10: Servers (20 devices) -> 192.168.0.8/27 (30 hosts)
-VLAN 50: IoT Devices (50 devices) -> 192.168.0.40/26 (62 hosts)
-VLAN 100: Guest Network (10 devices) -> 192.168.0.104/28 (14 hosts)
-```
+1. Create plan 192.168.0.0/16
 
-Export to YAML for firewall rules integration.
+2. Adjust growth (`p` → Adjust Growth → 50%)
+
+3. Add subnets:
+   ```
+   VLAN 1: Management, 5 devices, "Admin and monitoring"
+   VLAN 10: Servers, 20 devices, "Infrastructure services"
+   VLAN 50: IoT Devices, 50 devices, "Smart home devices"
+   VLAN 100: Guest Network, 10 devices, "Visitor access"
+   ```
+
+4. Calculate - Planned: 8, 30, 75, 15 devices
+
+5. Results:
+   ```
+   VLAN 50: 192.168.0.0/25  (126 hosts) - IoT Devices
+   VLAN 10: 192.168.0.128/27 (30 hosts) - Servers
+   VLAN 100: 192.168.0.160/28 (14 hosts) - Guest Network
+   VLAN 1: 192.168.0.176/28  (14 hosts) - Management
+   ```
+
+6. Export to YAML for firewall configuration
 
 ---
 
@@ -123,185 +134,166 @@ Export to YAML for firewall rules integration.
 
 ### Scenario 1: High-Density Network with VLSM
 
-**Challenge**: Optimize large network with varying subnet sizes using VLSM.
+**Challenge**: Optimize large network with varying sizes.
 
 **Requirements**:
-- Base network: 10.0.0.0/8
+- Base: 10.0.0.0/8
 - Data Center: 5000 devices
-- Corporate Users: 2000 devices
-- Branch Offices: 10 locations × 100 devices
+- Corporate: 2000 devices
+- 10 Branch Offices: 100 devices each
 - Management: 50 devices
 
-**Strategy**: Add largest subnets first for optimal VLSM allocation.
+**Strategy**: Add largest subnets first for optimal allocation.
 
-**Implementation**:
+**Steps**:
 
-1. Data Center (largest):
-   ```
-   VLAN 10: 5000 devices -> 10.0.0.0/19 (8190 hosts, 61% efficiency)
-   ```
+1. Create plan 10.0.0.0/8
 
-2. Corporate Users:
+2. Add subnets in size order:
    ```
-   VLAN 100: 2000 devices -> 10.0.32.0/21 (2046 hosts, 97% efficiency)
-   ```
-
-3. Branch Offices (10 subnets):
-   ```
-   VLAN 201-210: 100 devices each -> /25 allocations (126 hosts each)
+   VLAN 10: Data Center, 5000 devices
+   VLAN 100: Corporate Users, 2000 devices
+   VLAN 201-210: Branch Office 1-10, 100 devices each
+   VLAN 1: Management, 50 devices
    ```
 
-4. Management (smallest):
+3. Calculate:
    ```
-   VLAN 1: 50 devices -> 10.0.45.0/26 (62 hosts, 80% efficiency)
+   VLAN 10: 10.0.0.0/19 (8190 hosts) - Data Center
+   VLAN 100: 10.0.32.0/21 (2046 hosts) - Corporate
+   VLAN 201: 10.0.40.0/25 (126 hosts) - Branch 1
+   ...
+   VLAN 210: 10.0.44.128/25 (126 hosts) - Branch 10
+   VLAN 1: 10.0.45.0/26 (62 hosts) - Management
    ```
 
-**Key takeaway**: VLSM automatically optimizes allocation across diverse subnet sizes.
+**Key Takeaway**: Largest First allocation minimizes wasted IP space.
 
 ---
 
 ### Scenario 2: Segmented Security Zones
 
-**Challenge**: Network with strict security isolation between zones.
+**Challenge**: Strict security isolation between zones.
 
-**Security zones**:
-- DMZ: Public-facing servers
-- Internal: Trusted users
-- Development: Dev/test environments
-- Management: Network infrastructure
+**Strategy**: Use separate network plans per zone.
 
-**Strategy**: Use separate network plans per security zone.
-
-**DMZ Network** (172.16.0.0/24):
+**DMZ Network (172.16.0.0/24)**:
 ```
-VLAN 10: Web Servers (10 devices) -> 172.16.0.0/28
-VLAN 20: Mail Servers (5 devices) -> 172.16.0.16/29
-VLAN 30: DNS Servers (5 devices) -> 172.16.0.24/29
+VLAN 10: Web Servers, 10 devices
+VLAN 20: Mail Servers, 5 devices
+VLAN 30: DNS Servers, 5 devices
 ```
 
-**Internal Network** (10.0.0.0/16):
+**Internal Network (10.0.0.0/16)**:
 ```
-VLAN 100: Corporate Users (200 devices) -> 10.0.0.0/24
-VLAN 200: Guest WiFi (50 devices) -> 10.0.1.0/26
+VLAN 100: Corporate Users, 200 devices
+VLAN 200: Guest WiFi, 50 devices
 ```
 
-**Development Network** (192.168.0.0/16):
+**Development Network (192.168.0.0/16)**:
 ```
-VLAN 10: Dev Servers (30 devices) -> 192.168.0.0/27
-VLAN 20: Test Lab (20 devices) -> 192.168.0.32/27
+VLAN 10: Dev Servers, 30 devices
+VLAN 20: Test Lab, 20 devices
 ```
 
 Export each plan to YAML and configure firewall rules between zones.
 
 ---
 
-### Scenario 3: Dynamic Network with Growth Planning
+### Scenario 3: Growth Planning
 
-**Challenge**: Design network with 50% growth capacity over 18 months.
+**Challenge**: Design network with capacity for 18-month growth.
 
-**Current requirements**:
+**Current**:
 - Users: 100 devices
 - Servers: 20 devices
 - IoT: 50 devices
 
-**Growth plan**:
-- Users: +50% (150 devices)
-- Servers: +100% (40 devices)
-- IoT: +200% (150 devices)
+**Projected Growth**:
+- Users: +50% → 150 devices
+- Servers: +100% → 40 devices
+- IoT: +200% → 150 devices
 
-**Strategy**: Allocate subnets based on projected sizes, not current needs.
+**Strategy**: Use growth percentage to plan capacity.
 
-**Implementation**:
+**Steps**:
 
-```
-Base IP: 10.0.0.0/16
+1. Create plan 10.0.0.0/16
 
-VLAN 100: Users (plan for 150) -> 10.0.0.0/24 (254 hosts)
-  Current: 100/254 (39%)
-  At growth: 150/254 (59%)
+2. Set growth to 100% (default doubles capacity)
 
-VLAN 50: IoT (plan for 150) -> 10.0.1.0/24 (254 hosts)
-  Current: 50/254 (19%)
-  At growth: 150/254 (59%)
+3. Add current device counts:
+   ```
+   VLAN 100: Users, 100 devices (planned: 200)
+   VLAN 10: Servers, 20 devices (planned: 40)
+   VLAN 50: IoT, 50 devices (planned: 100)
+   ```
 
-VLAN 10: Servers (plan for 40) -> 10.0.2.0/26 (62 hosts)
-  Current: 20/62 (32%)
-  At growth: 40/62 (64%)
-```
+4. Calculate and review:
+   ```
+   VLAN 100: 10.0.0.0/24 (254 hosts) - Users
+   VLAN 50: 10.0.1.0/25 (126 hosts) - IoT
+   VLAN 10: 10.0.1.128/26 (62 hosts) - Servers
+   ```
 
-**Key takeaway**: Plan for growth by allocating larger subnets upfront.
+5. Utilization tracking:
+   - Users: 100/254 (39% current, 79% at growth)
+   - IoT: 50/126 (40% current, 79% at growth)  
+   - Servers: 20/62 (32% current, 65% at growth)
 
----
-
-## Real-World Use Cases
-
-### Use Case 1: ISP Subnet Delegation
-
-**Scenario**: ISP assigns /22 to business customer.
-
-**Implementation**:
-```
-Base IP: 203.0.113.0/22 (public IP block)
-
-VLAN 10: Office Network (200 devices) -> 203.0.113.0/24 (254 hosts)
-VLAN 20: Guest WiFi (100 devices) -> 203.0.114.0/25 (126 hosts)
-VLAN 30: VoIP Phones (50 devices) -> 203.0.114.128/26 (62 hosts)
-
-Reserved: 203.0.115.0/24 (future expansion)
-```
-
-Export to CSV for customer documentation.
+**Result**: Capacity for 2x growth without redesign. Increase growth % for more headroom.
 
 ---
 
-### Use Case 2: Multi-Tenant Data Center
+### Scenario 4: Column Configuration
 
-**Scenario**: Data center with multiple customers.
+**Challenge**: Hide unused columns to reduce dashboard clutter.
 
-**Implementation**:
-```
-Base IP: 10.0.0.0/8
+**Steps**:
 
-VLAN 100: Tenant A (500 VMs) -> 10.0.0.0/23 (510 hosts)
-VLAN 200: Tenant B (200 VMs) -> 10.0.2.0/24 (254 hosts)
-VLAN 300: Tenant C (100 VMs) -> 10.0.3.0/25 (126 hosts)
-VLAN 1: Management (50 devices) -> 10.0.3.128/26 (62 hosts)
-```
+1. Open preferences (`p`)
 
-Export to JSON for automation scripts.
+2. Select "Configure Columns"
 
----
+3. Hide unused columns:
+   - Press `Space` on "Description" to hide (if not using descriptions)
+   - Press `Space` on "Usable" to hide (redundant with CIDR)
 
-### Use Case 3: Campus Network
+4. Reorder columns:
+   - Navigate to "VLAN" column
+   - Press `→` to move right (swap with "Expected")
+   - Result: Name, Expected, VLAN, Planned, Network, CIDR
 
-**Scenario**: University campus with 10 buildings.
+5. Press Enter to save
 
-**Strategy**: Create separate plan per building.
-
-**Building 1 Example** (10.1.0.0/16):
-```
-VLAN 10: Students -> 10.1.0.0/23 (510 hosts)
-VLAN 20: Faculty -> 10.1.2.0/25 (126 hosts)
-VLAN 30: Labs -> 10.1.2.128/24 (254 hosts)
-VLAN 40: Guest -> 10.1.3.128/26 (62 hosts)
-```
-
-Repeat for buildings 2-10 with base networks 10.2.0.0/16 through 10.10.0.0/16.
-
-Export all plans to YAML for centralized management.
+**Result**: Cleaner table with only relevant columns in preferred order.
 
 ---
 
-## Integration Examples
+## Export Integration
 
 ### Ansible Integration
 
-Export to YAML, use in Ansible playbook:
+Export to YAML for Ansible playbook:
 
 ```yaml
-# Ansible playbook
+# cidrly export: office-network.yaml
+network:
+  base: 192.168.1.0/24
+  prefix: 24
+  growth_percentage: 100
+  subnets:
+    - vlan: 10
+      name: Management
+      expected_devices: 10
+      planned_devices: 20
+      network: 192.168.1.0/28
+      cidr: 28
+      description: "Network infrastructure"
+
+# Ansible playbook: configure-vlans.yml
 ---
-- name: Configure VLANs from cidrly export
+- name: Configure VLANs
   hosts: switches
   vars_files:
     - office-network.yaml
@@ -329,6 +321,20 @@ variable "subnets" {
   }))
 }
 
+# terraform.tfvars (from cidrly YAML)
+subnets = {
+  management = {
+    cidr_block = "192.168.1.0/28"
+    vlan_id    = 10
+    name       = "Management"
+  }
+  employees = {
+    cidr_block = "192.168.1.16/26"
+    vlan_id    = 100
+    name       = "Employees"
+  }
+}
+
 # main.tf
 resource "aws_subnet" "subnets" {
   for_each   = var.subnets
@@ -344,87 +350,107 @@ resource "aws_subnet" "subnets" {
 
 ---
 
-### NetBox Integration
+### CSV Spreadsheet Tracking
 
-Export to CSV, import to NetBox IPAM:
+Export to CSV for capacity tracking:
 
-```python
-import csv
-import pynetbox
-
-nb = pynetbox.api('https://netbox.example.com', token='TOKEN')
-
-with open('office-network.csv', 'r') as f:
-    reader = csv.DictReader(f)
-    for row in reader:
-        nb.ipam.prefixes.create(
-            prefix=row['IP Range'],
-            vlan=row['VLAN ID'],
-            description=row['VLAN Name']
-        )
+```csv
+# Network Plan: Office Network
+# Base IP: 192.168.1.0/24
+# Growth: 100%
+# Supernet Efficiency: 44.9%
+# Range Efficiency: 94.0%
+VLAN,Name,Expected Devices,Planned Devices,Network,CIDR,Usable Hosts,Description
+10,Management,10,20,192.168.1.0,28,14,"Network infrastructure"
+100,Employees,50,100,192.168.1.16,26,62,"Employee workstations"
+200,Guest WiFi,30,60,192.168.1.80,27,30,"Guest network access"
 ```
+
+Open in Excel/Google Sheets for:
+- Utilization formulas
+- Capacity planning charts
+- Device tracking
 
 ---
 
 ### Python Scripting
 
-Export to JSON, process with Python:
+Export to JSON for automation:
 
 ```python
 import json
 
+# Load cidrly export
 with open('office-network.json', 'r') as f:
     plan = json.load(f)
 
 # Generate firewall rules
 for subnet in plan['subnets']:
-    vlan_id = subnet['vlan']
-    network = subnet['network']
+    vlan = subnet['vlan']
+    network = f"{subnet['network']}/{subnet['cidr']}"
     name = subnet['name']
     
-    print(f"# VLAN {vlan_id}: {name}")
+    print(f"# VLAN {vlan}: {name}")
     print(f"iptables -A FORWARD -s {network} -j ACCEPT")
+    print(f"iptables -A FORWARD -d {network} -m state --state ESTABLISHED,RELATED -j ACCEPT")
+    print()
+
+# Output:
+# VLAN 10: Management
+# iptables -A FORWARD -s 192.168.1.0/28 -j ACCEPT
+# iptables -A FORWARD -d 192.168.1.0/28 -m state --state ESTABLISHED,RELATED -j ACCEPT
 ```
 
 ---
 
-## Tutorial: Complete Workflow
+## Complete Workflow Tutorial
 
-### Phase 1: Planning
+### Planning, Documenting, and Deploying Office Network
+
+**Phase 1: Planning**
 
 1. Gather requirements from stakeholders
 2. Count devices per department
-3. Determine security requirements
-4. Plan for 2-year growth
-5. Create initial plan in cidrly
+3. Estimate 2-year growth
+4. Create plan in cidrly (`n`)
+5. Set appropriate growth percentage (`p` → Adjust Growth)
 
-### Phase 2: Documentation
+**Phase 2: Design**
 
-1. Export to YAML for architecture documentation
-2. Export to CSV for spreadsheet tracking
-3. Export to PDF for stakeholder presentation
+1. Add all subnets with descriptions (`a`)
+2. Calculate allocation (`c`)
+3. Review efficiency metrics
+4. Sort by different columns to analyze layout (`Tab` → sort)
+5. Adjust if efficiency is too low (<50%)
 
-### Phase 3: Review
+**Phase 3: Documentation**
 
-1. Sort by IP range to review layout
-2. Check utilization (target 50-70% for growth)
-3. Validate VLAN IDs match standards
+1. Export to YAML for IaC workflows (`x` → YAML)
+2. Export to CSV for capacity tracking (`x` → CSV)
+3. Export to PDF for stakeholder presentation (`x` → PDF)
+4. Save plan for future reference (`s`)
+
+**Phase 4: Review**
+
+1. Sort by IP range (`Tab` → Network → `Enter`) to visualize layout
+2. Check utilization (should be 50-70% for growth headroom)
+3. Validate VLAN IDs match organizational standards
 4. Get stakeholder approval
 
-### Phase 4: Deployment
+**Phase 5: Deployment**
 
-1. Export to YAML for automation
+1. Use YAML export in Ansible/Terraform
 2. Configure switches with VLAN IDs
 3. Assign IP ranges to DHCP servers
 4. Configure firewall rules between VLANs
 5. Test connectivity per VLAN
 
-### Phase 5: Maintenance
+**Phase 6: Maintenance**
 
-1. Save plan for future reference
-2. Update plan as devices are added
-3. Monitor utilization quarterly
-4. Plan expansions before hitting 80% capacity
+1. Update plan as devices are added (`e` → Calculate)
+2. Monitor utilization quarterly (check CSV export)
+3. Plan expansions before hitting 80% capacity
+4. Adjust growth percentage if needed
 
 ---
 
