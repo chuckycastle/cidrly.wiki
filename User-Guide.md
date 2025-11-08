@@ -342,7 +342,17 @@ Hidden columns are not displayed but can be shown later.
 
 **Keyboard shortcut**: `s`
 
-Press `s` to save current plan to `~/cidrly/saved-plans/<name>.json`
+Press `s` to save current plan. You can:
+- Save to default directory: `~/cidrly/saved-plans/<name>.json`
+- Enter custom filename for default directory
+- Enter full path: `/path/to/file.json`
+- Enter directory path: `/path/to/directory` (prompts for filename)
+- Use tilde expansion: `~/my-plans/`
+
+**Path handling**:
+- If you enter a directory, you'll be prompted to enter a filename within that directory
+- Supports absolute paths, relative paths, and tilde (`~`) expansion
+- Automatically adds `.json` extension if missing
 
 **Auto-save**: Plans automatically save after:
 - Adding subnet
@@ -357,9 +367,19 @@ Press `s` to save current plan to `~/cidrly/saved-plans/<name>.json`
 
 **Keyboard shortcut**: `l`
 
+Load a saved network plan:
+
 1. Press `l` from the dashboard
-2. Select plan from file picker
-3. Plan loads with all subnets, preferences, and locked addresses
+2. Select a plan from the list, or choose "→ Enter custom path..."
+3. For custom path, enter:
+   - Full path: `/path/to/plan.json`
+   - Directory path: `/path/to/directory` (shows `.cidr` and `.json` files)
+   - Tilde expansion: `~/my-plans/plan.json`
+4. Plan loads with all subnets, preferences, and locked addresses
+
+**From Welcome screen**:
+- Select from recent plans
+- Choose "→ Enter custom path..." to load from any location
 
 ### Exporting Plans
 
@@ -372,8 +392,12 @@ Export network plan to various formats:
    - **YAML** - Infrastructure as Code workflows
    - **CSV** - Spreadsheet compatibility with metadata headers
    - **PDF** - Documentation and reports
-
-3. Files export to `~/cidrly/exports/`
+3. Enter export path:
+   - Filename only: saves to `~/cidrly/exports/<filename>`
+   - Full path: `/path/to/file.{yaml,csv,pdf}`
+   - Directory path: `/path/to/directory` (prompts for filename)
+   - Tilde expansion: `~/exports/`
+4. Automatically adds correct extension (`.yaml`, `.csv`, or `.pdf`)
 
 **Export content**:
 - Network plan metadata (name, base IP, prefix, growth percentage)

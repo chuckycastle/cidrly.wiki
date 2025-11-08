@@ -11,8 +11,7 @@ Complete reference for all keyboard shortcuts in the cidrly dashboard.
 |-----|--------|-------|
 | `↑` / `k` | Move selection up | Vim key hidden |
 | `↓` / `j` | Move selection down | Vim key hidden |
-| `Enter` | Show subnet details | Same as `i` |
-| `i` | Show subnet details | Info dialog |
+| `Enter` | Show subnet details | Info dialog |
 | `Tab` / `t` | Enter header mode | Toggle mode, `t` hidden |
 | `a` | Add new subnet | 4-step dialog with description |
 | `e` | Edit selected subnet | Select from list |
@@ -128,7 +127,7 @@ VLSM allocation with Largest First sorting. Always calculate after add/edit oper
 
 ---
 
-### Show Subnet Details (`i` or `Enter`)
+### Show Subnet Details (`Enter`)
 
 View VLAN ID, devices, network, CIDR, description. Press `Esc` or `q` to close.
 
@@ -138,13 +137,26 @@ View VLAN ID, devices, network, CIDR, description. Press `Esc` or `q` to close.
 
 ### Save Plan (`s`)
 
-Manual save to `~/cidrly/saved-plans/<name>.json`. Auto-save enabled after most operations.
+Save plan to file. Supports:
+- Filename only: saves to `~/cidrly/saved-plans/<filename>.json`
+- Full path: `/path/to/file.json`
+- Directory path: `/path/to/directory` (prompts for filename)
+- Tilde expansion: `~/my-plans/plan.json`
+
+Auto-save enabled after most operations.
 
 ---
 
 ### Load Plan (`l`)
 
-File picker displays plans. Navigate with `↑`/`↓`, Enter to load.
+Load saved plan from file picker or custom path.
+
+**File picker**: Select from `~/cidrly/saved-plans/`
+
+**Custom path** (choose "→ Enter custom path..."):
+- Full path: `/path/to/plan.json`
+- Directory path: shows `.cidr` and `.json` files
+- Tilde expansion: `~/my-plans/`
 
 ---
 
@@ -162,7 +174,11 @@ Modify base network without recreating plan. Recalculates automatically.
 
 ### Export Plan (`x`)
 
-Select format (YAML/CSV/PDF). Exports to `~/cidrly/exports/`.
+Select format (YAML/CSV/PDF), then enter export path:
+- Filename only: saves to `~/cidrly/exports/<filename>`
+- Full path: `/path/to/file.{yaml,csv,pdf}`
+- Directory path: prompts for filename
+- Automatically adds correct extension
 
 ---
 

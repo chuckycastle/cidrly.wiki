@@ -400,8 +400,8 @@ network:
   subnets:
     - vlan: 10
       name: Management
-      expected_devices: 10
-      planned_devices: 20
+      devices: 10
+      planned: 20
       network: 192.168.1.0/28
       cidr: 28
       description: "Network infrastructure"
