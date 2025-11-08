@@ -2,9 +2,27 @@
 
 Welcome to the cidrly developer documentation! This wiki provides technical information for contributors and developers.
 
+**Current Version:** v0.4.0 (2025-11-08)
+
 ## About cidrly
 
-cidrly is a network architecture and design planning CLI tool with automatic subnet calculations, VLAN management, and an interactive terminal dashboard.
+cidrly is a network architecture and design planning CLI tool with automatic subnet calculations, VLAN management, manual network address editing, auto-fit subnet allocation, and an interactive terminal dashboard.
+
+## What's New in v0.4.0
+
+### Major Features
+- **Manual Network Address Editing** - Lock specific network addresses for fixed IP requirements
+- **Auto-Fit Subnet Allocation** - Automatically allocate subnets into available IP blocks with best-fit bin-packing
+- **ModifyDialog Menu** - Unified 'm' key for accessing subnet modification options
+- **Dynamic Column Widths** - Responsive column sizing based on terminal width and visibility
+- **106x31 Terminal Support** - Optimized for smaller terminals with compact column widths
+
+### Improvements
+- Description column expanded to 30 characters
+- Network column now 19 characters (accommodates `*` lock indicator)
+- Footer dynamic positioning on terminal resize
+- Notification system improvements with overlay mode
+- Error boundaries for crash prevention
 
 ## Documentation
 
@@ -38,6 +56,8 @@ Quick reference also available in the [main README](https://github.com/chuckycas
 - [NPM Package](https://www.npmjs.com/package/cidrly)
 
 ## Getting Started
+
+**Requirements:** Node.js 24.0.0 or higher
 
 To contribute to cidrly:
 
