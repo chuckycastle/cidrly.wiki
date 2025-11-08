@@ -1,6 +1,8 @@
 # Keyboard Shortcuts Reference
 
-Complete reference for all keyboard shortcuts in cidrly v0.3.x dashboard.
+Complete reference for all keyboard shortcuts in cidrly v0.4.0 dashboard.
+
+**Last Updated:** v0.4.0 (2025-11-08)
 
 ## Quick Reference Card
 
@@ -15,6 +17,7 @@ Complete reference for all keyboard shortcuts in cidrly v0.3.x dashboard.
 | `Tab` / `t` | Enter header mode | Toggle mode, `t` hidden |
 | `a` | Add new subnet | 4-step dialog with description |
 | `e` | Edit selected subnet | Select from list |
+| `m` | **Mod subnets** | **NEW v0.4.0** - Manual edit or auto-fit menu |
 | `d` | Delete selected subnet | Select from list |
 | `c` | Calculate network plan | VLSM allocation |
 | `s` | Save plan to file | Auto-save also enabled |
@@ -43,6 +46,7 @@ Complete reference for all keyboard shortcuts in cidrly v0.3.x dashboard.
 | `l` | Load plan | Move right | N/A |
 | `Tab` | Enter header mode | Exit header mode | N/A |
 | `Enter` | Subnet details | Sort column | Submit/Confirm |
+| `m` | Mod subnets menu | N/A | N/A |
 
 ---
 
@@ -87,6 +91,29 @@ Press `c` after adding to calculate IP allocation.
 ### Edit Subnet (`e`)
 
 Select from list, modify fields (blank = keep current), press `c` to recalculate.
+
+---
+
+### Mod Subnets (`m`) - **NEW in v0.4.0**
+
+Opens ModifyDialog menu with two options:
+
+**1. Manual Edit** - Edit network addresses directly
+- Lock network addresses to prevent auto-calculation changes
+- Validation prevents overlaps and invalid CIDR ranges
+- Locked subnets show `*` indicator in Network column
+- Locked count displayed in table header
+
+**2. Auto-Fit** - Allocate subnets into available IP blocks
+- Specify available IP ranges (e.g., "10.0.0.0/16, 192.168.0.0/20")
+- Best-fit bin-packing algorithm for space utilization
+- VLAN-ordered allocation (sorts by VLAN ID ascending, then size descending)
+- Preview shows allocation results and utilization metrics
+
+**Navigation:**
+- Use `↑`/`↓` (or `j`/`k`) to navigate between options
+- Press `Enter` to select option
+- Press `Esc` or `q` to cancel
 
 ---
 
@@ -173,11 +200,15 @@ Not shown in footer but work identically to arrow keys.
 
 ## Terminal Compatibility
 
-✅ **Supported**: iTerm2, Terminal.app, Hyper, Windows Terminal, GNOME Terminal, Konsole
+**Minimum Terminal Size:** 106 columns × 31 rows (v0.4.0+)
 
-⚠️ **Limited**: PuTTY, Cmder, Git Bash
+✅ **Fully Supported**: iTerm2, Terminal.app, Hyper, Windows Terminal, GNOME Terminal, Konsole
+
+⚠️ **Limited Support**: PuTTY, Cmder, Git Bash (may have rendering issues with narrow terminals)
 
 ❌ **Not Supported**: Windows Command Prompt
+
+**Note:** Dynamic column widths adjust when columns are hidden. Description column expands to 30 characters when other columns are hidden.
 
 ---
 
