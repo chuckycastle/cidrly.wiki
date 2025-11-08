@@ -1,12 +1,18 @@
 # User Guide
 
-Complete guide to using cidrly v0.3.x for network planning and subnet management.
+Complete guide to using cidrly v0.4.0 for network planning and subnet management.
+
+**Last Updated:** v0.4.0 (2025-11-08)
 
 ## Table of Contents
 
 - [Getting Started](#getting-started)
 - [Basic Concepts](#basic-concepts)
   - [Subnet Overlap Detection](#subnet-overlap-detection)
+- [New in v0.4.0](#new-in-v040)
+  - [Manual Network Address Editing](#manual-network-address-editing)
+  - [Auto-Fit Subnet Allocation](#auto-fit-subnet-allocation)
+  - [ModifyDialog Menu](#modifydialog-menu)
 - [Common Workflows](#common-workflows)
 - [Advanced Features](#advanced-features)
 - [Troubleshooting](#troubleshooting)
@@ -14,6 +20,8 @@ Complete guide to using cidrly v0.3.x for network planning and subnet management
 ## Getting Started
 
 ### Installation
+
+**Requirements:** Node.js 24.0.0 or higher
 
 **Homebrew (macOS/Linux):**
 ```bash
@@ -47,6 +55,12 @@ On first launch, cidrly presents a welcome screen with options to:
 
 You now have an empty network plan ready for subnet allocation.
 
+### Terminal Requirements
+
+**Minimum Terminal Size:** 106 columns × 31 rows
+
+cidrly supports dynamic column widths and responsive layout. For best experience, use a terminal with at least 106x31 character display.
+
 ## Basic Concepts
 
 ### Network Plans
@@ -65,10 +79,11 @@ Each **subnet** includes:
 - Device count (expected number of devices)
 - Optional description (max 200 characters)
 - Calculated network address, CIDR, and usable hosts
+- **NEW v0.4.0:** Optional manual network address with lock capability
 
 ### Automatic Subnet Calculation
 
-Press `c` to calculate optimal subnet allocation using VLSM (Variable Length Subnet Masking):
+Press `c` to calculate subnet allocation using VLSM (Variable Length Subnet Masking):
 - Sorts subnets by size (Largest First allocation)
 - Determines minimum prefix length for device count
 - Accounts for network and broadcast addresses
@@ -78,7 +93,7 @@ Press `c` to calculate optimal subnet allocation using VLSM (Variable Length Sub
 
 ### Subnet Overlap Detection
 
-**New in v0.3.2**: cidrly automatically detects and prevents subnet overlaps during calculation.
+**Added in v0.3.2**: cidrly automatically detects and prevents subnet overlaps during calculation.
 
 **How it works**:
 - Validates each subnet doesn't overlap with existing subnets
@@ -118,10 +133,11 @@ Adjust growth via Preferences (`p` key).
 
 cidrly shows two efficiency metrics:
 
-**Supernet Efficiency** - How well the smallest supernet containing all subnets fits the base network:
+**Supernet Utilization** - How much address space is used relative to the smallest containing supernet:
 ```
-Supernet Efficiency = (Supernet Size / Base Network Size) × 100%
+Supernet Utilization = (Total Allocated / Supernet Size) × 100%
 ```
+- Values >100% indicate over-allocation requiring larger supernet
 
 **Range Efficiency** - How efficiently allocated subnets use the IP space from first to last subnet:
 ```
@@ -129,6 +145,108 @@ Range Efficiency = (Total Allocated / IP Range Span) × 100%
 ```
 
 Both metrics help identify wasted IP space and optimization opportunities.
+
+## New in v0.4.0
+
+### Manual Network Address Editing
+
+**Keyboard shortcut:** `m` → Select "Manual Edit"
+
+Edit network addresses directly instead of relying on automatic VLSM calculation.
+
+**Use cases:**
+- Fixed IP requirements (DMZ, public-facing services)
+- Integration with existing networks
+- Specific addressing schemes
+- Network migrations
+
+**Workflow:**
+1. Press `m` from the dashboard
+2. Select "Manual Edit" from ModifyDialog menu
+3. Select subnet to edit
+4. Enter network address (e.g., `192.168.10.0/24`)
+5. Address is validated for:
+   - CIDR format correctness
+   - Network boundary alignment
+   - Overlap with other subnets
+6. Locked subnets show `*` indicator in Network column
+7. Locked count displayed in table header
+
+**Network Address Locking:**
+- Locked subnets retain manual network addresses
+- Automatic calculation skips locked subnets
+- Unlock anytime to return to automatic allocation
+- Validation prevents overlapping locked addresses
+
+**Important:**
+- Manual addresses override VLSM optimization
+- Ensure sufficient IP space for device count
+- Check for overlaps with `c` (calculate) after manual edits
+
+### Auto-Fit Subnet Allocation
+
+**Keyboard shortcut:** `m` → Select "Auto-Fit"
+
+Automatically allocate subnets into available IP address blocks.
+
+**Use cases:**
+- Filling gaps in existing networks
+- Multi-site deployments with separate IP ranges
+- Utilizing fragmented address space
+- Migration to consolidated addressing
+
+**Workflow:**
+1. Press `m` from the dashboard
+2. Select "Auto-Fit" from ModifyDialog menu
+3. Enter available IP blocks (one per line or comma-separated):
+   ```
+   10.0.0.0/16
+   192.168.0.0/20
+   172.16.0.0/24
+   ```
+4. Preview shows:
+   - Allocation results per subnet
+   - Utilization metrics
+   - VLAN-ordered allocation
+5. Confirm to apply allocation
+
+**Algorithm:**
+- **Best-fit bin-packing**: Allocates subnets to minimize wasted space
+- **VLAN-ordered**: Sorts by VLAN ID ascending, then size descending
+- **Block selection**: Chooses smallest block that fits each subnet
+- **Utilization tracking**: Shows space usage per block
+
+**Multi-block format:**
+```
+10.1.241.0/24, 10.1.242.0/24, 10.1.244.0/22
+```
+
+**Preview dialog shows:**
+- Which subnet allocated to which block
+- Remaining capacity per block
+- Total utilization percentage
+- Allocation success/failure per subnet
+
+### ModifyDialog Menu
+
+**Keyboard shortcut:** `m`
+
+Unified menu for subnet modification operations (new in v0.4.0).
+
+**Options:**
+1. **Manual Edit** - Edit network addresses directly with locking
+2. **Auto-Fit** - Allocate subnets into available IP blocks
+
+**Navigation:**
+- Use `↑`/`↓` (or `j`/`k`) to navigate options
+- Press `Enter` to select option
+- Press `Esc` or `q` to cancel
+
+**Benefits:**
+- Consolidates subnet modification workflows
+- Clear visual menu for operation selection
+- Keyboard-driven navigation
+- Integrated help text
 
 ## Common Workflows
 
@@ -181,6 +299,16 @@ After adding, press `c` to calculate subnet allocation.
 4. Confirm changes
 5. Press `c` to recalculate
 
+### Modifying Network Addresses
+
+**Keyboard shortcut**: `m`
+
+**NEW in v0.4.0** - See [ModifyDialog Menu](#modifydialog-menu) section for details.
+
+Use for:
+- Manual network address editing with locking
+- Auto-fit allocation into available IP blocks
+
 ### Removing Subnets
 
 **Keyboard shortcut**: `d`
@@ -196,8 +324,9 @@ After adding, press `c` to calculate subnet allocation.
 **Keyboard shortcut**: `c`
 
 Press `c` to trigger VLSM calculation:
-- Allocates IP ranges to all subnets
-- Shows supernet and range efficiency
+- Allocates IP ranges to unlocked subnets
+- Skips locked subnets (manual addresses)
+- Shows supernet utilization and range efficiency
 - Updates subnet table with network addresses and CIDR
 
 Always calculate after adding/editing subnets.
@@ -217,7 +346,7 @@ Always calculate after adding/editing subnets.
 - VLAN (VLAN ID)
 - Expected (expected devices)
 - Planned (planned devices with growth)
-- Network (network address)
+- Network (network address, shows `*` for locked)
 - CIDR (subnet prefix)
 - Capacity (usable host addresses)
 - Description
@@ -233,6 +362,16 @@ Always calculate after adding/editing subnets.
 5. Use `←`/`→` to reorder columns
 6. Press `Enter` to save
 
+**v0.4.0 Column Widths:**
+- Name: 17 characters
+- VLAN: 4 characters
+- Expected: 3 characters
+- Planned: 4 characters
+- Usable: 4 characters
+- Network: 19 characters (accommodates `*` lock indicator)
+- CIDR: 5 characters
+- Description: 30 characters (expands dynamically when columns hidden)
+
 Hidden columns are not displayed but can be shown later.
 
 ### Saving Plans
@@ -247,6 +386,8 @@ Press `s` to save current plan to `~/cidrly/saved-plans/<name>.json`
 - Deleting subnet
 - Calculating network plan
 - Changing preferences
+- **NEW v0.4.0:** Manual network address edits
+- **NEW v0.4.0:** Auto-fit allocation
 
 ### Loading Plans
 
@@ -254,7 +395,7 @@ Press `s` to save current plan to `~/cidrly/saved-plans/<name>.json`
 
 1. Press `l` from the dashboard
 2. Select plan from file picker
-3. Plan loads with all subnets and preferences
+3. Plan loads with all subnets, preferences, and locked addresses
 
 ### Exporting Plans
 
@@ -273,7 +414,8 @@ Export network plan to various formats:
 **Export content**:
 - Network plan metadata (name, base IP, prefix, growth percentage)
 - All subnet details (VLAN, name, devices, description, network, CIDR)
-- Supernet and range efficiency metrics
+- **NEW v0.4.0:** Locked network addresses
+- Supernet utilization and range efficiency metrics
 
 **Use cases:**
 - **YAML**: Ansible/Terraform integration
@@ -292,6 +434,7 @@ Export network plan to various formats:
    - Network address and CIDR
    - Usable hosts and broadcast address
    - Description (if set)
+   - **NEW v0.4.0:** Lock status (manual vs automatic)
 
 Press `Esc` or `q` to close.
 
@@ -339,6 +482,10 @@ Some keys have dual purposes based on mode:
 - Row mode: Load plan
 - Header mode: Move right
 
+**`m` key** (NEW v0.4.0):
+- Row mode: Open ModifyDialog menu
+- Dialog mode: N/A
+
 ### Base IP Change
 
 **Keyboard shortcut**: `b`
@@ -348,6 +495,7 @@ Change base network without recreating plan:
 2. Enter new base IP address
 3. Enter new prefix length
 4. Plan recalculates automatically
+5. **v0.4.0:** Validates locked addresses fit new base network
 
 Useful when migrating networks or correcting initial allocation.
 
@@ -357,8 +505,8 @@ Add context to subnets with descriptions (v0.3.0+):
 - Set during Add or Edit operations
 - Max 200 characters
 - Visible in subnet info dialog
-- Exported to CSV and YAML
-- Optional Description column in table
+- Exported to CSV, YAML, and PDF
+- Optional Description column in table (30 characters in v0.4.0)
 
 ### Column Reordering
 
@@ -370,6 +518,26 @@ Customize table layout:
 5. Press `Enter` to save
 
 Column order persists across sessions.
+
+### Dynamic Column Widths
+
+**NEW in v0.4.0**: Columns adjust automatically based on visibility.
+
+**Behavior:**
+- Description column expands to 30 characters when other columns hidden
+- Name column expands when horizontal space available
+- Responsive layout adapts to terminal width (minimum 106 columns)
+- Optimal space utilization for visible columns
+
+### Error Boundaries
+
+**NEW in v0.4.0**: React error boundaries prevent crashes.
+
+If a component error occurs:
+- Error message displays with component stack trace
+- Application remains functional
+- Error details logged for debugging
+- Report errors via GitHub Issues
 
 ## Troubleshooting
 
@@ -401,6 +569,16 @@ Column order persists across sessions.
 - Reduce expected device count or growth percentage
 - Remove unused subnets to free space
 
+#### "Network address overlaps with existing subnet"
+
+**Cause** (v0.4.0): Manual network address conflicts with another subnet.
+
+**Solution**:
+- Choose different network address
+- Adjust CIDR prefix to avoid overlap
+- Use auto-fit allocation to find available space
+- Review locked addresses with `i` (info dialog)
+
 #### "File not found" when loading plan
 
 **Cause**: Plan file doesn't exist in `~/cidrly/saved-plans/`
@@ -416,6 +594,7 @@ Column order persists across sessions.
 
 **Solution**:
 - Use modern terminal emulator (iTerm2, Hyper, Windows Terminal)
+- Ensure terminal size is at least 106x31
 - Check terminal settings for key binding conflicts
 - Try vim alternatives (`k`/`j` instead of `↑`/`↓`)
 
@@ -426,6 +605,15 @@ Column order persists across sessions.
 **Solution**:
 - Check directory permissions: `ls -la ~/cidrly/exports/`
 - Create directory manually: `mkdir -p ~/cidrly/exports/`
+
+#### "Invalid CIDR format" during manual edit
+
+**Cause** (v0.4.0): Network address not on CIDR boundary or invalid format.
+
+**Solution**:
+- Use format: `192.168.10.0/24`
+- Ensure IP is on network boundary (e.g., /24 must end in .0)
+- Validate CIDR prefix is between 8 and 30
 
 ### Getting Help
 
@@ -450,6 +638,7 @@ Debug logs show:
 - File operations
 - Validation errors
 - Calculation details
+- **v0.4.0:** Manual address edits and auto-fit allocation
 
 ### Reset Preferences
 
@@ -461,6 +650,10 @@ rm ~/cidrly/saved-plans/<plan-name>.json
 
 Or edit JSON file manually to adjust specific preferences.
 
+**v0.4.0 fields:**
+- `networkLocked`: true/false for manual address lock
+- `manualNetworkAddress`: custom network address (e.g., "192.168.10.0/24")
+
 ### Verify Installation
 
 Check cidrly version:
@@ -468,6 +661,8 @@ Check cidrly version:
 ```bash
 cidrly --version
 ```
+
+Expected: v0.4.0 or higher
 
 If command fails, reinstall:
 
@@ -480,11 +675,12 @@ npm install -g cidrly
 
 ### Network Planning
 
-1. **Start with larger networks**: Use /16 or /8 for flexibility
+1. **Start with larger networks**: Use /16 or /8 base networks
 2. **Group by function**: Organize VLANs logically (Management: 10-19, Users: 100-199)
-3. **Use growth percentage**: Plan for future expansion (default 100% is reasonable)
+3. **Use growth percentage**: Plan for future expansion (default 100%)
 4. **Document subnets**: Use description field for context
 5. **Calculate frequently**: Press `c` after any changes to see results
+6. **Lock critical addresses** (v0.4.0): Use manual editing for fixed IP requirements
 
 ### Workflow Optimization
 
@@ -493,6 +689,7 @@ npm install -g cidrly
 3. **Sort strategically**: Use header mode to analyze data by different columns
 4. **Export regularly**: Keep external backups in YAML format
 5. **Configure columns**: Hide unused columns to reduce clutter
+6. **Use ModifyDialog** (v0.4.0): Unified menu for subnet modifications
 
 ### Collaboration
 
@@ -500,6 +697,15 @@ npm install -g cidrly
 2. **Version control**: Store exported YAML in Git repository
 3. **Standardize naming**: Agree on VLAN ID ranges and naming conventions
 4. **Document changes**: Use description field to explain subnet purpose
+5. **Lock shared addresses** (v0.4.0): Prevent accidental changes to production networks
+
+### Auto-Fit Best Practices (v0.4.0)
+
+1. **Specify all available blocks**: Include all IP ranges you can use
+2. **Review preview**: Check allocation before applying
+3. **VLAN ordering**: Subnets allocate by VLAN ID ascending for organization
+4. **Utilization awareness**: Monitor space usage to avoid over-allocation
+5. **Combine with manual locks**: Lock critical subnets, auto-fit the rest
 
 ---
 
