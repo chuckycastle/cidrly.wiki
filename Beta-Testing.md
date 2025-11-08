@@ -1,12 +1,12 @@
 # Beta Testing
 
-**Status:** ARCHIVED - cidrly is now in stable release (v0.4.0)
+**Status:** ARCHIVED - cidrly is now in stable release
 
 This page is archived for historical reference. cidrly has graduated from beta testing and is now in stable production releases.
 
 ## Current Release
 
-**Version:** v0.4.0 (2025-11-08)
+
 
 For current testing and contributions, please see:
 - **[Contributing Guide](Contributing)** - Development workflow and testing guidelines
@@ -15,12 +15,8 @@ For current testing and contributions, please see:
 
 ## Historical Beta Information
 
-cidrly underwent beta testing from v0.1.x through v0.3.x with the following milestones:
+cidrly underwent beta testing with the following milestones:
 
-- **v0.1.x**: Initial beta release via Homebrew and NPM
-- **v0.2.x**: Added sortable columns, growth percentage configuration
-- **v0.3.x**: Multi-format export (YAML, CSV, PDF), subnet overlap detection, column configuration
-- **v0.4.0**: Graduated to stable with manual editing, auto-fit allocation, ModifyDialog menu
 
 ## Reporting Issues
 

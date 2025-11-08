@@ -1,21 +1,20 @@
 # User Guide
 
-Complete guide to using cidrly v0.4.0 for network planning and subnet management.
+Complete guide to using cidrly for network planning and subnet management.
 
-**Last Updated:** v0.4.0 (2025-11-08)
 
 ## Table of Contents
 
 - [Getting Started](#getting-started)
 - [Basic Concepts](#basic-concepts)
   - [Subnet Overlap Detection](#subnet-overlap-detection)
-- [New in v0.4.0](#new-in-v040)
-  - [Manual Network Address Editing](#manual-network-address-editing)
-  - [Auto-Fit Subnet Allocation](#auto-fit-subnet-allocation)
-  - [ModifyDialog Menu](#modifydialog-menu)
+- [Manual Network Address Editing](#manual-network-address-editing)
+- [Auto-Fit Subnet Allocation](#auto-fit-subnet-allocation)
+- [ModifyDialog Menu](#modifydialog-menu)
 - [Common Workflows](#common-workflows)
 - [Advanced Features](#advanced-features)
 - [Troubleshooting](#troubleshooting)
+
 
 ## Getting Started
 
@@ -79,7 +78,7 @@ Each **subnet** includes:
 - Device count (expected number of devices)
 - Optional description (max 200 characters)
 - Calculated network address, CIDR, and usable hosts
-- **NEW v0.4.0:** Optional manual network address with lock capability
+- Optional manual network address with lock capability
 
 ### Automatic Subnet Calculation
 
@@ -93,7 +92,7 @@ Press `c` to calculate subnet allocation using VLSM (Variable Length Subnet Mask
 
 ### Subnet Overlap Detection
 
-**Added in v0.3.2**: cidrly automatically detects and prevents subnet overlaps during calculation.
+cidrly automatically detects and prevents subnet overlaps during calculation.
 
 **How it works**:
 - Validates each subnet doesn't overlap with existing subnets
@@ -146,43 +145,8 @@ Range Efficiency = (Total Allocated / IP Range Span) × 100%
 
 Both metrics help identify wasted IP space and optimization opportunities.
 
-## New in v0.4.0
-
+## Manual Network Address Editing
 ### Manual Network Address Editing
-
-**Keyboard shortcut:** `m` → Select "Manual Edit"
-
-Edit network addresses directly instead of relying on automatic VLSM calculation.
-
-**Use cases:**
-- Fixed IP requirements (DMZ, public-facing services)
-- Integration with existing networks
-- Specific addressing schemes
-- Network migrations
-
-**Workflow:**
-1. Press `m` from the dashboard
-2. Select "Manual Edit" from ModifyDialog menu
-3. Select subnet to edit
-4. Enter network address (e.g., `192.168.10.0/24`)
-5. Address is validated for:
-   - CIDR format correctness
-   - Network boundary alignment
-   - Overlap with other subnets
-6. Locked subnets show `*` indicator in Network column
-7. Locked count displayed in table header
-
-**Network Address Locking:**
-- Locked subnets retain manual network addresses
-- Automatic calculation skips locked subnets
-- Unlock anytime to return to automatic allocation
-- Validation prevents overlapping locked addresses
-
-**Important:**
-- Manual addresses override VLSM optimization
-- Ensure sufficient IP space for device count
-- Check for overlaps with `c` (calculate) after manual edits
-
 ### Auto-Fit Subnet Allocation
 
 **Keyboard shortcut:** `m` → Select "Auto-Fit"
@@ -303,7 +267,7 @@ After adding, press `c` to calculate subnet allocation.
 
 **Keyboard shortcut**: `m`
 
-**NEW in v0.4.0** - See [ModifyDialog Menu](#modifydialog-menu) section for details.
+See [ModifyDialog Menu](#modifydialog-menu) section for details.
 
 Use for:
 - Manual network address editing with locking
@@ -362,7 +326,7 @@ Always calculate after adding/editing subnets.
 5. Use `←`/`→` to reorder columns
 6. Press `Enter` to save
 
-**v0.4.0 Column Widths:**
+**Column Widths:**
 - Name: 17 characters
 - VLAN: 4 characters
 - Expected: 3 characters
@@ -386,8 +350,8 @@ Press `s` to save current plan to `~/cidrly/saved-plans/<name>.json`
 - Deleting subnet
 - Calculating network plan
 - Changing preferences
-- **NEW v0.4.0:** Manual network address edits
-- **NEW v0.4.0:** Auto-fit allocation
+- Manual network address edits
+- Auto-fit allocation
 
 ### Loading Plans
 
@@ -414,7 +378,7 @@ Export network plan to various formats:
 **Export content**:
 - Network plan metadata (name, base IP, prefix, growth percentage)
 - All subnet details (VLAN, name, devices, description, network, CIDR)
-- **NEW v0.4.0:** Locked network addresses
+- Locked network addresses
 - Supernet utilization and range efficiency metrics
 
 **Use cases:**
@@ -434,7 +398,7 @@ Export network plan to various formats:
    - Network address and CIDR
    - Usable hosts and broadcast address
    - Description (if set)
-   - **NEW v0.4.0:** Lock status (manual vs automatic)
+   - Lock status (manual vs automatic)
 
 Press `Esc` or `q` to close.
 
@@ -482,7 +446,7 @@ Some keys have dual purposes based on mode:
 - Row mode: Load plan
 - Header mode: Move right
 
-**`m` key** (NEW v0.4.0):
+**`m` key**:
 - Row mode: Open ModifyDialog menu
 - Dialog mode: N/A
 
@@ -495,18 +459,18 @@ Change base network without recreating plan:
 2. Enter new base IP address
 3. Enter new prefix length
 4. Plan recalculates automatically
-5. **v0.4.0:** Validates locked addresses fit new base network
+5. Validates locked addresses fit new base network
 
 Useful when migrating networks or correcting initial allocation.
 
 ### Subnet Descriptions
 
-Add context to subnets with descriptions (v0.3.0+):
+Add context to subnets with descriptions:
 - Set during Add or Edit operations
 - Max 200 characters
 - Visible in subnet info dialog
 - Exported to CSV, YAML, and PDF
-- Optional Description column in table (30 characters in v0.4.0)
+- Optional Description column in table (30 characters)
 
 ### Column Reordering
 
@@ -638,7 +602,7 @@ Debug logs show:
 - File operations
 - Validation errors
 - Calculation details
-- **v0.4.0:** Manual address edits and auto-fit allocation
+- Manual address edits and auto-fit allocation
 
 ### Reset Preferences
 
@@ -650,7 +614,7 @@ rm ~/cidrly/saved-plans/<plan-name>.json
 
 Or edit JSON file manually to adjust specific preferences.
 
-**v0.4.0 fields:**
+Fields:
 - `networkLocked`: true/false for manual address lock
 - `manualNetworkAddress`: custom network address (e.g., "192.168.10.0/24")
 
@@ -662,7 +626,7 @@ Check cidrly version:
 cidrly --version
 ```
 
-Expected: v0.4.0 or higher
+Expected: or higher
 
 If command fails, reinstall:
 

@@ -1,17 +1,15 @@
 # Examples and Tutorials
 
-Practical examples using cidrly v0.4.0 for network planning.
+Practical examples using cidrly for network planning.
 
-**Last Updated:** v0.4.0 (2025-11-08)
 
 ## Table of Contents
 
-- [New in v0.4.0](#new-in-v040)
 - [Basic Examples](#basic-examples)
 - [Advanced Scenarios](#advanced-scenarios)
 - [Export Integration](#export-integration)
 
-## New in v0.4.0
+## Manual Network Address Editing
 
 ### Example 4: Manual Network Address Editing
 

@@ -56,10 +56,10 @@ Business operations that coordinate between layers.
 
 - **`file.service.ts`** - File operations with security validation
 - **`network-plan.service.ts`** - Network plan operations, overlap validation
-- **`export.service.ts`** - Multi-format export with Strategy pattern (v0.3.0+)
+- **`export.service.ts`** - Multi-format export with Strategy pattern
 - **`preferences.service.ts`** - User preferences management
 
-**Export Service Architecture** (v0.3.0+):
+**Export Service Architecture**:
 - Strategy pattern with pluggable formatters
 - Formatters: CSV, YAML, PDF
 - Each formatter implements consistent interface

@@ -1,8 +1,7 @@
 # Keyboard Shortcuts Reference
 
-Complete reference for all keyboard shortcuts in cidrly v0.4.0 dashboard.
+Complete reference for all keyboard shortcuts in the cidrly dashboard.
 
-**Last Updated:** v0.4.0 (2025-11-08)
 
 ## Quick Reference Card
 
@@ -17,7 +16,7 @@ Complete reference for all keyboard shortcuts in cidrly v0.4.0 dashboard.
 | `Tab` / `t` | Enter header mode | Toggle mode, `t` hidden |
 | `a` | Add new subnet | 4-step dialog with description |
 | `e` | Edit selected subnet | Select from list |
-| `m` | **Mod subnets** | **NEW v0.4.0** - Manual edit or auto-fit menu |
+| `m` | **Mod subnets** | Manual edit or auto-fit menu |
 | `d` | Delete selected subnet | Select from list |
 | `c` | Calculate network plan | VLSM allocation |
 | `s` | Save plan to file | Auto-save also enabled |
@@ -94,7 +93,7 @@ Select from list, modify fields (blank = keep current), press `c` to recalculate
 
 ---
 
-### Mod Subnets (`m`) - **NEW in v0.4.0**
+### Mod Subnets (`m`)
 
 Opens ModifyDialog menu with two options:
 
@@ -200,7 +199,7 @@ Not shown in footer but work identically to arrow keys.
 
 ## Terminal Compatibility
 
-**Minimum Terminal Size:** 106 columns × 31 rows (v0.4.0+)
+**Minimum Terminal Size:** 106 columns × 31 rows
 
 ✅ **Fully Supported**: iTerm2, Terminal.app, Hyper, Windows Terminal, GNOME Terminal, Konsole
 

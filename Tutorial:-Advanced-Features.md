@@ -236,7 +236,7 @@ Never touch the mouse:
 
 **Previous**: [Multi-VLAN](Tutorial:-Multi-VLAN-Configuration) | **See Also**: [User Guide](User-Guide), [Keyboard Shortcuts](Keyboard-Shortcuts)
 
-## v0.4.0 Advanced Features
+## Advanced Features
 
 ### Manual Network Address Editing
 
@@ -297,5 +297,3 @@ Unified menu for subnet modifications.
 **Best Practice**: Combine both - lock critical addresses, auto-fit the rest.
 
 ---
-
-**Last Updated:** v0.4.0 (2025-11-08)

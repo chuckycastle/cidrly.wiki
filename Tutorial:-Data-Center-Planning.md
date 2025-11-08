@@ -100,7 +100,3 @@ Use YAML for automation, CSV for inventory, PDF for documentation.
 **Previous**: [Campus Network](Tutorial:-Campus-Network-Design) | **Next**: [Multi-VLAN Configuration](Tutorial:-Multi-VLAN-Configuration)
 
 ---
-
-**Note:** This tutorial has been updated for cidrly v0.4.0. New features include manual network address editing (`m` → Manual Edit) and auto-fit subnet allocation (`m` → Auto-Fit). See [Advanced Features](Tutorial:-Advanced-Features) for details.
-
-**Last Updated:** v0.4.0 (2025-11-08)
