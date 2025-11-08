@@ -1,6 +1,123 @@
 # Examples and Tutorials
 
-Practical examples using cidrly v0.3.x for network planning.
+Practical examples using cidrly v0.4.0 for network planning.
+
+**Last Updated:** v0.4.0 (2025-11-08)
+
+## Table of Contents
+
+- [New in v0.4.0](#new-in-v040)
+- [Basic Examples](#basic-examples)
+- [Advanced Scenarios](#advanced-scenarios)
+- [Export Integration](#export-integration)
+
+## New in v0.4.0
+
+### Example 4: Manual Network Address Editing
+
+**Scenario**: Migrating subnets to specific IP ranges for integration with existing infrastructure.
+
+**Use Case**: DMZ requires fixed 10.99.10.0/24 network, other subnets auto-allocated.
+
+**Steps**:
+
+1. Create plan with base 10.0.0.0/16
+2. Add subnets:
+   ```
+   VLAN 10: DMZ, 50 devices, "Public-facing services"
+   VLAN 20: Internal, 200 devices, "Internal applications"
+   VLAN 30: Database, 30 devices, "Database tier"
+   ```
+3. Press `m` → Select "Manual Edit"
+4. Select "DMZ" subnet
+5. Enter network address: `10.99.10.0/24`
+6. DMZ subnet now locked with `*` indicator
+7. Press `c` to calculate remaining subnets
+
+**Result**:
+```
+VLAN 10 (DMZ): 10.99.10.0/24 *   (254 hosts) - Locked manual address
+VLAN 20:       10.0.0.0/23        (510 hosts) - Auto-allocated
+VLAN 30:       10.0.2.0/26        (62 hosts)  - Auto-allocated
+```
+
+**Benefits**:
+- Fixed IP for external integration
+- Automatic allocation for internal subnets
+- Validation prevents overlaps
+- Locked indicator shows manual addresses
+
+---
+
+### Example 5: Auto-Fit Subnet Allocation
+
+**Scenario**: Allocating subnets across multiple fragmented IP blocks.
+
+**Use Case**: Multi-site deployment with separate IP ranges per location.
+
+**Available Blocks**:
+```
+10.1.241.0/24 - Site A
+10.1.242.0/24 - Site B  
+10.1.244.0/22 - Site C (larger block)
+```
+
+**Steps**:
+
+1. Create plan and add subnets:
+   ```
+   VLAN 10: Site A Users, 100 devices
+   VLAN 20: Site B Users, 80 devices
+   VLAN 30: Site C Users, 500 devices
+   VLAN 40: Site C Servers, 30 devices
+   ```
+2. Press `m` → Select "Auto-Fit"
+3. Enter available blocks:
+   ```
+   10.1.241.0/24
+   10.1.242.0/24
+   10.1.244.0/22
+   ```
+4. Preview shows allocation:
+   ```
+   VLAN 30 (500 planned) → 10.1.244.0/23 in block 10.1.244.0/22
+   VLAN 10 (200 planned) → 10.1.241.0/24 in block 10.1.241.0/24
+   VLAN 20 (160 planned) → 10.1.242.0/24 in block 10.1.242.0/24
+   VLAN 40 (60 planned)  → 10.1.246.0/26 in block 10.1.244.0/22
+   ```
+5. Confirm to apply allocation
+
+**Result**: Subnets optimally packed into available blocks with 95%+ utilization.
+
+**Benefits**:
+- Automatic best-fit allocation
+- VLAN-ordered for organization
+- Utilization metrics per block
+- Multi-site address management
+
+---
+
+### Example 6: ModifyDialog Workflow
+
+**Scenario**: Combining manual editing and auto-fit for hybrid network.
+
+**Workflow**:
+
+1. **Lock critical subnets** (press `m` → Manual Edit):
+   - DMZ: 192.168.99.0/24
+   - Management: 192.168.1.0/24
+
+2. **Auto-fit remaining subnets** (press `m` → Auto-Fit):
+   - Specify available ranges
+   - Let algorithm allocate
+
+3. **Review allocation** (`Tab` → sort by Network)
+4. **Export to YAML** (`x`) for IaC deployment
+
+**Benefits**: Best of both worlds - fixed addresses where needed, automatic elsewhere.
+
+---
+
 
 ## Table of Contents
 

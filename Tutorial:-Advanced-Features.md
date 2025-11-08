@@ -235,3 +235,67 @@ Never touch the mouse:
 ---
 
 **Previous**: [Multi-VLAN](Tutorial:-Multi-VLAN-Configuration) | **See Also**: [User Guide](User-Guide), [Keyboard Shortcuts](Keyboard-Shortcuts)
+
+## v0.4.0 Advanced Features
+
+### Manual Network Address Editing
+
+Lock specific network addresses for fixed IP requirements.
+
+**Tutorial**:
+
+1. Create network plan
+2. Add subnet that requires fixed address
+3. Press `m` → Select "Manual Edit"
+4. Enter network address (e.g., `10.99.10.0/24`)
+5. Subnet shows `*` lock indicator
+6. Other subnets auto-calculate around locked address
+
+**Use Cases**:
+- DMZ with fixed public IPs
+- Integration with existing networks
+- Specific addressing schemes
+- Migration from manual configurations
+
+### Auto-Fit Subnet Allocation
+
+Automatically allocate subnets into fragmented IP space.
+
+**Tutorial**:
+
+1. Create plan with subnets
+2. Press `m` → Select "Auto-Fit"
+3. Enter available blocks (one per line):
+   ```
+   10.1.241.0/24
+   10.1.242.0/24  
+   10.1.244.0/22
+   ```
+4. Review preview with allocation results
+5. Confirm to apply
+
+**Algorithm Details**:
+- Best-fit bin-packing minimizes waste
+- VLAN-ordered allocation (ascending VLAN ID, descending size)
+- Utilization tracking per block
+- Multi-block format: comma-separated or line-separated
+
+### ModifyDialog Workflow
+
+Unified menu for subnet modifications.
+
+**Navigation**:
+- Press `m` to open menu
+- Use `↑`/`↓` to navigate
+- Press `Enter` to select
+- Press `Esc` or `q` to cancel
+
+**Options**:
+1. **Manual Edit** - Direct network address control
+2. **Auto-Fit** - Automatic allocation into blocks
+
+**Best Practice**: Combine both - lock critical addresses, auto-fit the rest.
+
+---
+
+**Last Updated:** v0.4.0 (2025-11-08)
