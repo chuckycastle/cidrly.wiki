@@ -12,7 +12,6 @@ cidrly is a network architecture and design planning CLI tool with automatic sub
 
 - **[Architecture](Architecture)** - Technical design, component layers, and architectural patterns
 - **[Contributing](Contributing)** - Development workflow, code standards, testing guidelines, and PR process
-- **[Beta Testing](Beta-Testing)** - Testing guidelines, feedback process, and known limitations
 
 ### For Users
 

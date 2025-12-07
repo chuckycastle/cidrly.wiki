@@ -1,6 +1,6 @@
 # Keyboard Shortcuts Reference
 
-Complete reference for all keyboard shortcuts in cidrly v0.3.x dashboard.
+Complete reference for all keyboard shortcuts in cidrly v0.5.0 dashboard.
 
 ## Quick Reference Card
 
@@ -8,19 +8,21 @@ Complete reference for all keyboard shortcuts in cidrly v0.3.x dashboard.
 
 | Key | Action | Notes |
 |-----|--------|-------|
-| `↑` / `k` | Move selection up | Vim key hidden |
-| `↓` / `j` | Move selection down | Vim key hidden |
+| `↑` / `k` | Move selection up | Wraps to last row, vim key hidden |
+| `↓` / `j` | Move selection down | Wraps to first row, vim key hidden |
 | `Enter` | Show subnet details | Same as `i` |
-| `i` | Show subnet details | Info dialog |
 | `Tab` / `t` | Enter header mode | Toggle mode, `t` hidden |
 | `a` | Add new subnet | 4-step dialog with description |
 | `e` | Edit selected subnet | Select from list |
 | `d` | Delete selected subnet | Select from list |
+| `m` | Modify subnet | Lock network, edit network address |
 | `c` | Calculate network plan | VLSM allocation |
+| `f` | Auto-fit subnets | Allocate to specific IP blocks |
 | `s` | Save plan to file | Auto-save also enabled |
-| `x` | Export plan | YAML/CSV/PDF formats |
 | `l` | Load plan from file | File picker |
 | `n` | Create new plan | Replaces current plan |
+| `x` | Export plan | YAML, CSV, PDF, Terraform, Vendor configs |
+| `i` | Import plan | CSV, YAML, Vendor configs |
 | `b` | Change base IP | Recalculates plan |
 | `p` | Open preferences | Growth/Columns config |
 | `q` | Quit application | Confirmation if unsaved |
@@ -56,7 +58,7 @@ Navigate between subnets in the table.
 
 **Vim Keys (Hidden)**: `k` / `j`
 
-**Special**: At top of table, pressing `k` enters header mode.
+**Wrap-around**: Navigation wraps at boundaries. Up at row 0 goes to last row, down at last row goes to row 0.
 
 ---
 
@@ -136,7 +138,25 @@ Modify base network without recreating plan. Recalculates automatically.
 
 ### Export Plan (`x`)
 
-Select format (YAML/CSV/PDF). Exports to `~/cidrly/exports/`.
+Select format (YAML, CSV, PDF, Terraform, Vendor configs). Exports to `~/cidrly/exports/`.
+
+---
+
+### Import Plan (`i`)
+
+Select format (CSV, YAML, Vendor configs). Import from existing configurations or spreadsheets.
+
+---
+
+### Modify Subnet (`m`)
+
+Access subnet modification options: Lock network address, edit network address. Locked subnets retain their address during recalculation.
+
+---
+
+### Auto-Fit Subnets (`f`)
+
+Allocate subnets to specific IP blocks. Define target blocks and assign subnets to fit within them.
 
 ---
 

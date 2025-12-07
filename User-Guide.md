@@ -1,6 +1,6 @@
 # User Guide
 
-Complete guide to using cidrly v0.3.x for network planning and subnet management.
+Complete guide to using cidrly v0.5.0 for network planning and subnet management.
 
 ## Table of Contents
 
@@ -9,6 +9,9 @@ Complete guide to using cidrly v0.3.x for network planning and subnet management
   - [Subnet Overlap Detection](#subnet-overlap-detection)
 - [Common Workflows](#common-workflows)
 - [Advanced Features](#advanced-features)
+  - [Manual Network Locking](#manual-network-locking)
+  - [Auto-Fit Blocks](#auto-fit-blocks)
+  - [Import Plans](#import-plans)
 - [Troubleshooting](#troubleshooting)
 
 ## Getting Started
@@ -138,6 +141,7 @@ cidrly has two navigation modes:
 
 **Row Mode** (default):
 - Navigate subnets with `↑`/`↓` or `k`/`j` (vim)
+- Navigation wraps around: up at row 0 goes to last row, down at last row goes to row 0
 - Select subnet to view, edit, or delete
 - Press `Tab` or `t` to enter header mode
 
@@ -267,6 +271,8 @@ Export network plan to various formats:
    - **YAML** - Infrastructure as Code workflows
    - **CSV** - Spreadsheet compatibility with metadata headers
    - **PDF** - Documentation and reports
+   - **Terraform** - AWS, Azure, GCP configurations
+   - **Vendor Configs** - Cisco IOS/NX-OS, Juniper JunOS, Arista EOS, FortiGate, Netgear, Ubiquiti
 
 3. Files export to `~/cidrly/exports/`
 
@@ -276,9 +282,11 @@ Export network plan to various formats:
 - Supernet and range efficiency metrics
 
 **Use cases:**
-- **YAML**: Ansible/Terraform integration
+- **YAML**: Ansible playbooks, infrastructure as code
 - **CSV**: Import to Excel, network management tools
 - **PDF**: Stakeholder presentations, architecture documentation
+- **Terraform**: Deploy subnets directly to cloud providers
+- **Vendor configs**: Configure switches and routers directly
 
 ### Viewing Subnet Details
 
@@ -370,6 +378,75 @@ Customize table layout:
 5. Press `Enter` to save
 
 Column order persists across sessions.
+
+### Manual Network Locking
+
+**Keyboard shortcut**: `m`
+
+Lock specific subnets to fixed network addresses:
+
+1. Press `m` from the dashboard
+2. Select "Lock Network" from menu
+3. Select subnet to lock
+4. Enter the fixed network address
+5. Locked subnets retain their address during recalculation
+
+**Use cases:**
+- Reserve specific IP ranges for legacy systems
+- Maintain existing network assignments during migration
+- Prevent accidental reallocation of critical subnets
+
+Locked subnets are marked with a lock indicator in the table. Use `m` → "Unlock Network" to remove the lock.
+
+### Auto-Fit Blocks
+
+**Keyboard shortcut**: `f`
+
+Allocate subnets to specific IP blocks:
+
+1. Press `f` from the dashboard
+2. Define target IP blocks (e.g., 10.1.0.0/24, 10.2.0.0/24)
+3. Select subnets to auto-fit
+4. cidrly allocates subnets within the specified blocks
+
+**Use cases:**
+- Organize subnets into geographic or functional regions
+- Enforce IP allocation policies
+- Integrate with existing network infrastructure
+
+### Import Plans
+
+**Keyboard shortcut**: `i`
+
+Import network plans from external sources:
+
+1. Press `i` from the dashboard
+2. Select import format:
+   - **CSV** - Import from spreadsheets
+   - **YAML** - Import from IaC configurations
+   - **Vendor Configs** - Cisco IOS/NX-OS, Juniper JunOS, Arista EOS, FortiGate, Netgear, Ubiquiti
+3. Select file to import
+4. Review imported subnets
+5. Press `c` to calculate allocation
+
+**CSV Format**:
+```csv
+VLAN,Name,Expected Devices,Description
+10,Management,50,Network infrastructure
+100,Employees,200,Employee workstations
+```
+
+**YAML Format**:
+```yaml
+subnets:
+  - vlan: 10
+    name: Management
+    expected_devices: 50
+    description: Network infrastructure
+```
+
+**Vendor Config Import**:
+Extract subnet and VLAN information from existing switch/router configurations.
 
 ## Troubleshooting
 
