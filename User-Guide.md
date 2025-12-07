@@ -42,6 +42,7 @@ cidrly
 On first launch, cidrly presents a welcome screen with options to:
 - Create new network plan
 - Load existing plan from `~/cidrly/saved-plans/`
+- Import plan from external source (CSV, YAML, vendor configs)
 
 ### Creating Your First Network Plan
 
