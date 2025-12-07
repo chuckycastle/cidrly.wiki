@@ -149,10 +149,10 @@ View VLAN ID, devices, network, CIDR, description. Press `Esc` or `q` to close.
 ### Save Plan (`s`)
 
 Save plan to file. Supports:
-- Filename only: saves to `~/cidrly/saved-plans/<filename>.json`
-- Full path: `/path/to/file.json`
+- Filename only: saves to `~/cidrly/saved-plans/<filename>.cidr`
+- Full path: `/path/to/file.cidr`
 - Directory path: `/path/to/directory` (prompts for filename)
-- Tilde expansion: `~/my-plans/plan.json`
+- Tilde expansion: `~/my-plans/plan.cidr`
 
 Auto-save enabled after most operations.
 
@@ -164,9 +164,9 @@ Load saved plan from file picker or custom path.
 
 **File picker**: Select from `~/cidrly/saved-plans/`
 
-**Custom path** (choose "→ Enter custom path..."):
-- Full path: `/path/to/plan.json`
-- Directory path: shows `.cidr` and `.json` files
+**Custom path** (choose "Enter custom path..."):
+- Full path: `/path/to/plan.cidr`
+- Directory path: shows `.cidr` and `.json` files (legacy)
 - Tilde expansion: `~/my-plans/`
 
 ---

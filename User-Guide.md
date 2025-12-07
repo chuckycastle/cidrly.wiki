@@ -343,16 +343,17 @@ Hidden columns are not displayed but can be shown later.
 **Keyboard shortcut**: `s`
 
 Press `s` to save current plan. You can:
-- Save to default directory: `~/cidrly/saved-plans/<name>.json`
+- Save to default directory: `~/cidrly/saved-plans/<name>.cidr`
 - Enter custom filename for default directory
-- Enter full path: `/path/to/file.json`
+- Enter full path: `/path/to/file.cidr`
 - Enter directory path: `/path/to/directory` (prompts for filename)
 - Use tilde expansion: `~/my-plans/`
 
 **Path handling**:
 - If you enter a directory, you'll be prompted to enter a filename within that directory
 - Supports absolute paths, relative paths, and tilde (`~`) expansion
-- Automatically adds `.json` extension if missing
+- Automatically adds `.cidr` extension if missing
+- Legacy `.json` files are still supported for loading
 
 **Auto-save**: Plans automatically save after:
 - Adding subnet
@@ -372,9 +373,9 @@ Load a saved network plan:
 1. Press `l` from the dashboard
 2. Select a plan from the list, or choose "→ Enter custom path..."
 3. For custom path, enter:
-   - Full path: `/path/to/plan.json`
+   - Full path: `/path/to/plan.cidr`
    - Directory path: `/path/to/directory` (shows `.cidr` and `.json` files)
-   - Tilde expansion: `~/my-plans/plan.json`
+   - Tilde expansion: `~/my-plans/plan.cidr`
 4. Plan loads with all subnets, preferences, and locked addresses
 
 **From Welcome screen**:
@@ -688,7 +689,7 @@ Debug logs show:
 Delete preferences to restore defaults:
 
 ```bash
-rm ~/cidrly/saved-plans/<plan-name>.json
+rm ~/cidrly/saved-plans/<plan-name>.cidr
 ```
 
 Or edit JSON file manually to adjust specific preferences.

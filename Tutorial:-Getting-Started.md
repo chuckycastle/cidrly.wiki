@@ -118,7 +118,7 @@ Press `Esc` to close the dialog.
 
 Press `s` to save the plan.
 
-The plan saves to `~/cidrly/saved-plans/Office Network.json`.
+The plan saves to `~/cidrly/saved-plans/Office Network.cidr`.
 
 ## Step 9: Export to CSV
 
