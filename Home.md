@@ -2,9 +2,10 @@
 
 Welcome to the cidrly developer documentation! This wiki provides technical information for contributors and developers.
 
+
 ## About cidrly
 
-cidrly is a network architecture and design planning CLI tool with automatic subnet calculations, VLAN management, and an interactive terminal dashboard.
+cidrly is a network architecture and design planning CLI tool with automatic subnet calculations, VLAN management, manual network address editing, auto-fit subnet allocation, and an interactive terminal dashboard.
 
 ## Documentation
 
@@ -37,6 +38,8 @@ Quick reference also available in the [main README](https://github.com/chuckycas
 - [NPM Package](https://www.npmjs.com/package/cidrly)
 
 ## Getting Started
+
+**Requirements:** Node.js 24.0.0 or higher
 
 To contribute to cidrly:
 

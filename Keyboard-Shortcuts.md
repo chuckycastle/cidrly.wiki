@@ -1,6 +1,7 @@
 # Keyboard Shortcuts Reference
 
-Complete reference for all keyboard shortcuts in cidrly v0.5.0 dashboard.
+Complete reference for all keyboard shortcuts in the cidrly dashboard.
+
 
 ## Quick Reference Card
 
@@ -10,19 +11,18 @@ Complete reference for all keyboard shortcuts in cidrly v0.5.0 dashboard.
 |-----|--------|-------|
 | `↑` / `k` | Move selection up | Wraps to last row, vim key hidden |
 | `↓` / `j` | Move selection down | Wraps to first row, vim key hidden |
-| `Enter` | Show subnet details | Same as `i` |
+| `Enter` | Show subnet details | Info dialog |
 | `Tab` / `t` | Enter header mode | Toggle mode, `t` hidden |
 | `a` | Add new subnet | 4-step dialog with description |
 | `e` | Edit selected subnet | Select from list |
+| `m` | **Mod subnets** | Manual edit or auto-fit menu |
 | `d` | Delete selected subnet | Select from list |
-| `m` | Modify subnet | Lock network, edit network address |
 | `c` | Calculate network plan | VLSM allocation |
-| `f` | Auto-fit subnets | Allocate to specific IP blocks |
 | `s` | Save plan to file | Auto-save also enabled |
-| `l` | Load plan from file | File picker |
-| `n` | Create new plan | Replaces current plan |
 | `x` | Export plan | YAML, CSV, PDF, Terraform, Vendor configs |
 | `i` | Import plan | CSV, YAML, Vendor configs |
+| `l` | Load plan from file | File picker |
+| `n` | Create new plan | Replaces current plan |
 | `b` | Change base IP | Recalculates plan |
 | `p` | Open preferences | Growth/Columns config |
 | `q` | Quit application | Confirmation if unsaved |
@@ -45,6 +45,7 @@ Complete reference for all keyboard shortcuts in cidrly v0.5.0 dashboard.
 | `l` | Load plan | Move right | N/A |
 | `Tab` | Enter header mode | Exit header mode | N/A |
 | `Enter` | Subnet details | Sort column | Submit/Confirm |
+| `m` | Mod subnets menu | N/A | N/A |
 
 ---
 
@@ -58,7 +59,7 @@ Navigate between subnets in the table.
 
 **Vim Keys (Hidden)**: `k` / `j`
 
-**Wrap-around**: Navigation wraps at boundaries. Up at row 0 goes to last row, down at last row goes to row 0.
+**Special**: At top of table, pressing `k` enters header mode.
 
 ---
 
@@ -92,6 +93,29 @@ Select from list, modify fields (blank = keep current), press `c` to recalculate
 
 ---
 
+### Mod Subnets (`m`)
+
+Opens ModifyDialog menu with two options:
+
+**1. Manual Edit** - Edit network addresses directly
+- Lock network addresses to prevent auto-calculation changes
+- Validation prevents overlaps and invalid CIDR ranges
+- Locked subnets show `*` indicator in Network column
+- Locked count displayed in table header
+
+**2. Auto-Fit** - Allocate subnets into available IP blocks
+- Specify available IP ranges (e.g., "10.0.0.0/16, 192.168.0.0/20")
+- Best-fit bin-packing algorithm for space utilization
+- VLAN-ordered allocation (sorts by VLAN ID ascending, then size descending)
+- Preview shows allocation results and utilization metrics
+
+**Navigation:**
+- Use `↑`/`↓` (or `j`/`k`) to navigate between options
+- Press `Enter` to select option
+- Press `Esc` or `q` to cancel
+
+---
+
 ### Delete Subnet (`d`)
 
 Select from list, confirm deletion. Plan auto-saves.
@@ -104,7 +128,7 @@ VLSM allocation with Largest First sorting. Always calculate after add/edit oper
 
 ---
 
-### Show Subnet Details (`i` or `Enter`)
+### Show Subnet Details (`Enter`)
 
 View VLAN ID, devices, network, CIDR, description. Press `Esc` or `q` to close.
 
@@ -114,13 +138,26 @@ View VLAN ID, devices, network, CIDR, description. Press `Esc` or `q` to close.
 
 ### Save Plan (`s`)
 
-Manual save to `~/cidrly/saved-plans/<name>.json`. Auto-save enabled after most operations.
+Save plan to file. Supports:
+- Filename only: saves to `~/cidrly/saved-plans/<filename>.json`
+- Full path: `/path/to/file.json`
+- Directory path: `/path/to/directory` (prompts for filename)
+- Tilde expansion: `~/my-plans/plan.json`
+
+Auto-save enabled after most operations.
 
 ---
 
 ### Load Plan (`l`)
 
-File picker displays plans. Navigate with `↑`/`↓`, Enter to load.
+Load saved plan from file picker or custom path.
+
+**File picker**: Select from `~/cidrly/saved-plans/`
+
+**Custom path** (choose "→ Enter custom path..."):
+- Full path: `/path/to/plan.json`
+- Directory path: shows `.cidr` and `.json` files
+- Tilde expansion: `~/my-plans/`
 
 ---
 
@@ -138,25 +175,29 @@ Modify base network without recreating plan. Recalculates automatically.
 
 ### Export Plan (`x`)
 
-Select format (YAML, CSV, PDF, Terraform, Vendor configs). Exports to `~/cidrly/exports/`.
+Select format:
+- **YAML** - Infrastructure as Code workflows
+- **CSV** - Spreadsheet compatibility
+- **PDF** - Documentation and reports
+- **Terraform** - AWS, Azure, GCP configurations
+- **Vendor Configs** - Cisco IOS/NX-OS, Juniper JunOS, Arista EOS, FortiGate, Netgear, Ubiquiti
+
+Enter export path:
+- Filename only: saves to `~/cidrly/exports/<filename>`
+- Full path: `/path/to/file.{yaml,csv,pdf,tf}`
+- Directory path: prompts for filename
+- Automatically adds correct extension
 
 ---
 
 ### Import Plan (`i`)
 
-Select format (CSV, YAML, Vendor configs). Import from existing configurations or spreadsheets.
+Import network plans from external sources:
+- **CSV** - Import from spreadsheets
+- **YAML** - Import from IaC configurations
+- **Vendor Configs** - Cisco IOS/NX-OS, Juniper JunOS, Arista EOS, FortiGate, Netgear, Ubiquiti
 
----
-
-### Modify Subnet (`m`)
-
-Access subnet modification options: Lock network address, edit network address. Locked subnets retain their address during recalculation.
-
----
-
-### Auto-Fit Subnets (`f`)
-
-Allocate subnets to specific IP blocks. Define target blocks and assign subnets to fit within them.
+Extracts subnet and VLAN information from existing configurations.
 
 ---
 
@@ -193,11 +234,15 @@ Not shown in footer but work identically to arrow keys.
 
 ## Terminal Compatibility
 
-✅ **Supported**: iTerm2, Terminal.app, Hyper, Windows Terminal, GNOME Terminal, Konsole
+**Minimum Terminal Size:** 106 columns × 31 rows
 
-⚠️ **Limited**: PuTTY, Cmder, Git Bash
+✅ **Fully Supported**: iTerm2, Terminal.app, Hyper, Windows Terminal, GNOME Terminal, Konsole
+
+⚠️ **Limited Support**: PuTTY, Cmder, Git Bash (may have rendering issues with narrow terminals)
 
 ❌ **Not Supported**: Windows Command Prompt
+
+**Note:** Dynamic column widths adjust when columns are hidden. Description column expands to 30 characters when other columns are hidden.
 
 ---
 
