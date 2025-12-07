@@ -453,7 +453,7 @@ Extracts subnet and VLAN information from existing switch/router configurations.
 **Keyboard shortcut**: `Enter` (in row mode)
 
 1. Select subnet with `↑`/`↓`
-2. Press `i` or `Enter`
+2. Press `Enter`
 3. View detailed information:
    - VLAN ID and name
    - Expected and planned devices
@@ -463,6 +463,23 @@ Extracts subnet and VLAN information from existing switch/router configurations.
    - Lock status (manual vs automatic)
 
 Press `Esc` or `q` to close.
+
+### Viewing Available Space
+
+**Keyboard shortcut**: `v`
+
+View unallocated IP address blocks within the base network:
+
+1. Press `v` from the dashboard
+2. Dialog shows available address space:
+   - Gaps between allocated subnets
+   - Unallocated IP ranges
+   - Available space for new subnets
+
+Use this for:
+- IPAM planning and capacity assessment
+- Finding available space for new subnets
+- Identifying fragmented address space
 
 ## Advanced Features
 

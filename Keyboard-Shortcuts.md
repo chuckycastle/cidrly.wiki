@@ -18,6 +18,7 @@ Complete reference for all keyboard shortcuts in the cidrly dashboard.
 | `m` | **Mod subnets** | Manual edit or auto-fit menu |
 | `d` | Delete selected subnet | Select from list |
 | `c` | Calculate network plan | VLSM allocation |
+| `v` | View available space | Shows unallocated IP blocks |
 | `s` | Save plan to file | Auto-save also enabled |
 | `x` | Export plan | YAML, CSV, PDF, Terraform, Vendor configs |
 | `i` | Import plan | CSV, YAML, Vendor configs |
@@ -125,6 +126,15 @@ Select from list, confirm deletion. Plan auto-saves.
 ### Calculate Network Plan (`c`)
 
 VLSM allocation with Largest First sorting. Always calculate after add/edit operations.
+
+---
+
+### View Available Space (`v`)
+
+Shows unallocated IP address blocks within the base network:
+- Displays gaps between allocated subnets
+- Shows available address space for new subnets
+- Useful for IPAM planning and capacity assessment
 
 ---
 
@@ -236,11 +246,11 @@ Not shown in footer but work identically to arrow keys.
 
 **Minimum Terminal Size:** 106 columns × 31 rows
 
-✅ **Fully Supported**: iTerm2, Terminal.app, Hyper, Windows Terminal, GNOME Terminal, Konsole
+**Fully Supported**: iTerm2, Terminal.app, Hyper, Windows Terminal, GNOME Terminal, Konsole
 
-⚠️ **Limited Support**: PuTTY, Cmder, Git Bash (may have rendering issues with narrow terminals)
+**Limited Support**: PuTTY, Cmder, Git Bash (may have rendering issues with narrow terminals)
 
-❌ **Not Supported**: Windows Command Prompt
+**Not Supported**: Windows Command Prompt
 
 **Note:** Dynamic column widths adjust when columns are hidden. Description column expands to 30 characters when other columns are hidden.
 
