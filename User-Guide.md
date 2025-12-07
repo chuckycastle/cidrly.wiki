@@ -416,6 +416,21 @@ Export network plan to various formats:
 - **Terraform**: Deploy subnets directly to cloud providers (AWS, Azure, GCP)
 - **Vendor configs**: Configure switches and routers directly
 
+**VLAN Warnings for Vendor Exports**:
+
+When exporting to vendor configurations, cidrly validates VLAN IDs and warns about reserved or potentially conflicting values:
+
+| VLAN ID(s) | Scope | Reason |
+|------------|-------|--------|
+| 0 | All vendors | IEEE 802.1Q reserved |
+| 1002-1005 | All vendors | Cisco Token Ring/FDDI legacy |
+| 4095 | All vendors | IEEE 802.1Q reserved |
+| 3968-4094 | Juniper JunOS | May conflict with internal VLANs on SRX Ethernet switching |
+| 1006-4094 | Arista EOS | May conflict with dynamic internal VLAN allocation |
+| 4094 | FortiGate | FortiLink default management VLAN |
+
+cidrly displays warnings during export if any subnets use potentially conflicting VLAN IDs for the selected vendor. The export proceeds, but review the warnings before deploying configurations.
+
 ### Importing Plans
 
 **Keyboard shortcut**: `i`
